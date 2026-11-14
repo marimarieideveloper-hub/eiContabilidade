@@ -141,10 +141,22 @@ main {
 
 .hero {
 
-    background-color: var(--branco);
+    /* Fundo minimalista: azul, nuvem suave e códigos do plano de contas.
+       Cada página pode trocar só a imagem (ver .hero-disciplina). */
+    background-color: var(--azul-escuro);
+    background-image: url("../imagens/cabecalho-inicio-pc.jpg");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+
     width: 100vw;
     margin-left: calc(-50vw + 50%);
-    padding: 100px 20px;
+    min-height: 400px;
+    padding: 70px 20px 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     margin-bottom: 25px;
 
@@ -152,15 +164,47 @@ main {
 
 .hero h1 {
 
-    color: var(--preto);
+    color: var(--branco);
     font-size: 2.5rem;
+    max-width: 760px;
     margin-bottom: 15px;
 
 }
 
+/* Figuras opcionais nos cantos de baixo do cabeçalho
+   (ver os comentários no HTML: basta tirar o comentário e pôr a imagem) */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1,
+.hero p {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-figura {
+    position: absolute;
+    bottom: 0;
+    height: 75%;
+    max-height: 300px;
+    width: auto;
+    pointer-events: none;
+}
+
+.hero-figura-esquerda {
+    left: 6%;
+}
+
+.hero-figura-direita {
+    right: 6%;
+}
+
 .hero p {
 
-    color: var(--preto);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 1.1rem;
     line-height: 1.6;
 
@@ -578,12 +622,28 @@ img {
 
     /* HERO */
 
+    /* No telemóvel: versão própria do fundo, com os códigos por baixo do texto */
     .hero {
-        padding: 35px 18px;
+        background-image: url("../imagens/cabecalho-inicio-mobile.jpg");
+        min-height: 340px;
+        padding: 40px 18px 130px;
     }
 
     .hero h1 {
         font-size: 1.8rem;
+    }
+
+    /* No telemóvel as figuras ficam pequenas, nos cantos de baixo */
+    .hero-figura {
+        height: 115px;
+    }
+
+    .hero-figura-esquerda {
+        left: 4%;
+    }
+
+    .hero-figura-direita {
+        right: 4%;
     }
 
     .hero p {
@@ -675,3 +735,42 @@ img {
 
 
 
+
+/* =====================================================
+   CABEÇALHO DA PÁGINA INICIAL (imagens com as figuras)
+   A altura acompanha a proporção da imagem (3:1 no PC,
+   1196x1315 no telemóvel) para as figuras nunca serem cortadas.
+===================================================== */
+
+.hero-inicio {
+    background-image: url("../imagens/cabecalho-inicio-pc.jpg");
+    background-position: center bottom;
+    min-height: clamp(320px, 33.34vw, 560px);
+    padding: 30px 20px clamp(120px, 12.7vw, 212px);
+}
+
+@media (max-width: 700px) {
+
+    .hero-inicio {
+        background-image: url("../imagens/cabecalho-inicio-mobile.jpg");
+        background-position: center top;
+        min-height: 110vw;
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 9vw 20px 0;
+    }
+
+    .hero-inicio h1 {
+        max-width: 68%;
+        font-size: clamp(1.4rem, 6.6vw, 1.75rem);
+        line-height: 1.25;
+        margin-bottom: 10px;
+    }
+
+    .hero-inicio p {
+        max-width: 74%;
+        font-size: 0.95rem;
+        line-height: 1.45;
+    }
+}

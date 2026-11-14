@@ -1,0 +1,170 @@
+@charset "UTF-8";
+
+/*
+ Página de Contabilidade Básica
+ Usa as cores e o cabeçalho de style_eiContabilidade.css
+*/
+
+/* APRESENTAÇÃO DA DISCIPLINA */
+
+.hero-disciplina {
+    padding: 60px 20px;
+}
+
+/* CAIXA DO EXERCÍCIO */
+
+.exercicio {
+    background-color: var(--branco);
+    border-radius: 15px;
+    padding: 30px 25px;
+    box-shadow: 0 5px 15px var(--sombra);
+    margin-bottom: 25px;
+}
+
+.exercicio h2 {
+    color: var(--preto);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.exercicio .enunciado {
+    color: var(--texto);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.exercicio .legenda {
+    color: var(--texto-claro);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.exercicio .legenda .marca {
+    color: var(--azul-escuro);
+    font-weight: bold;
+}
+
+/* BOTÃO VOLTAR */
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--azul-escuro);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.voltar:hover {
+    transform: translateX(-5px);
+}
+
+/* TABELA */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--cinzeto-medio);
+    border-radius: 10px;
+}
+
+.tabela-patrimonio {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tabela-patrimonio th,
+.tabela-patrimonio td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--cinzeto-medio);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabela-patrimonio thead th {
+    background-color: var(--azul-claro);
+    color: var(--branco);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+.tabela-patrimonio .col-elemento {
+    text-align: left;
+    min-width: 280px;
+}
+
+/* Marcas X a azul e a negrito */
+.tabela-patrimonio tbody td:nth-child(n+3):nth-child(-n+7) {
+    color: var(--azul-escuro);
+    font-weight: bold;
+}
+
+.tabela-patrimonio tbody tr:nth-child(even) {
+    background-color: var(--cinza-claro);
+}
+
+.tabela-patrimonio tbody tr:hover {
+    background-color: #e3f0fd;
+}
+
+.tabela-patrimonio tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Capital próprio e elementos não patrimoniais */
+
+.tabela-patrimonio .linha-capital td,
+.tabela-patrimonio .linha-nao-patrimonial td {
+    color: var(--texto-claro);
+}
+
+.tabela-patrimonio .linha-nao-patrimonial td {
+    font-style: italic;
+}
+
+/* AVISO PARA TELEMÓVEL */
+
+.dica-scroll {
+    display: none;
+    color: var(--texto-claro);
+    font-size: 0.85rem;
+    margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+
+    .hero-disciplina {
+        padding: 35px 18px;
+    }
+
+    .exercicio {
+        padding: 25px 15px;
+    }
+
+    .exercicio h2 {
+        font-size: 1.25rem;
+    }
+
+    .tabela-patrimonio {
+        font-size: 0.85rem;
+    }
+
+    .tabela-patrimonio th,
+    .tabela-patrimonio td {
+        padding: 8px;
+    }
+
+    .tabela-patrimonio .col-elemento {
+        min-width: 220px;
+    }
+
+    .dica-scroll {
+        display: block;
+    }
+}

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta</title>
+    <link rel="stylesheet" href="../Estilos/style_cadastro.css">
+
+</head>
+
+<body>
+
+    <main class="cadastro-container">
+
+        <div class="logo">
+            <img src="../imagens/logo.png" alt="Logo eiContabilidade">
+            <span>eiContabilidade</span>
+        </div>
+
+        <section class="cadastro-box">
+
+            <h2>Criar uma conta</h2>
+
+            <form action="#" method="post">
+
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome"
+                        placeholder="Introduz o teu nome completo" required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="Introduz o teu e-mail" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Número de telefone (opcional)</label>
+                    <input type="tel" id="telefone" name="telefone"
+                        placeholder="Introduz o teu número">
+                </div>
+
+                <div class="campo">
+                    <label for="password">Palavra-passe</label>
+                    <input type="password" id="password" name="password"
+                        placeholder="Cria uma palavra-passe" required>
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar-password">Confirmar palavra-passe</label>
+                    <input type="password" id="confirmar-password"
+                        name="confirmar-password"
+                        placeholder="Repete a tua palavra-passe" required>
+                </div>
+
+                <button type="submit">Criar conta</button>
+
+            </form>
+
+            <p class="login">
+                Já tens uma conta?
+                <a href="login.html">Entrar</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 eiContabilidade</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #F2F2F2;
+    color: #333;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* CONTAINER */
+
+.login-container {
+    width: 90%;
+    max-width: 420px;
+
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 30px 0;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 30px;
+
+    color: #1D52F2;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+
+/* CAIXA DO LOGIN */
+
+.login-box {
+    width: 100%;
+
+    background-color: white;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    padding: 30px;
+}
+
+
+.login-box h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.35rem;
+
+    color: #1D52F2;
+
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+
+/* CAMPOS */
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 0.9rem;
+}
+
+.campo input:focus {
+    border-color: #1D52F2;
+}
+
+
+/* RECUPERAR PASSWORD */
+
+.recuperar {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 22px;
+}
+
+.recuperar a {
+    color: #1D52F2;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+
+/* BOTÃO */
+
+.login-box button {
+    width: 100%;
+
+    padding: 13px;
+
+    background-color: #1D52F2;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background-color: #1644D5;
+}
+
+
+/* CADASTRO */
+
+.cadastro {
+    text-align: center;
+
+    font-size: 0.85rem;
+    color: #666;
+
+    margin-top: 25px;
+}
+
+.cadastro a {
+    color: #1D52F2;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+
+    padding: 18px;
+
+    color: #888;
+    font-size: 0.8rem;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .login-container {
+        width: 92%;
+    }
+
+    .login-box {
+        padding: 25px 20px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+}

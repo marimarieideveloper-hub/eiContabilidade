@@ -170,27 +170,91 @@
 }
 
 
-/* TABELA DE LANÇAMENTOS (simples, sem cores) */
+/* TABELA DO DIÁRIO GERAL (igual ao documento Word) */
 
-.tabela-lancamentos {
+.diario-container {
     width: 100%;
-    min-width: 700px;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-    background: none;
+    overflow-x: auto;
 }
 
-.tabela-lancamentos th,
-.tabela-lancamentos td {
-    padding: 6px 8px;
-    border: 1px solid #000;
-    text-align: left;
-    vertical-align: top;
-    background: none;
-    color: inherit;
+.diario {
+    width: 100%;
+    min-width: 1050px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.15;
+    color: #000;
+    background: #fff;
+}
+
+.diario td {
+    overflow: hidden;
+    position: relative;
+}
+
+.diario .data {
+    display: flex;
+    align-items: center;
+    font-size: 11pt;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.diario .data .trac {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.diario .data .txt {
+    flex: 0 0 auto;
+}
+
+.diario .diag {
+    position: absolute;
+    left: 3pt;
+    top: 1.5pt;
+    width: calc(100% - 6pt);
+    height: 97.2pt;
+    overflow: visible;
+}
+
+.diario .diag line {
+    stroke: #000;
+    stroke-width: 0.75pt;
 }
 
 .exercicio .operacoes {
     margin: 0 0 15px 20px;
     line-height: 1.6;
 }
+
+/* classes de bordas da tabela do Diário (geradas a partir do Word) */
+.diario .c1{border-top:1.5pt solid #000000;border-right:1pt solid #000000;border-bottom:1pt solid #000000;border-left:1.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c2{border-top:1.5pt solid #000000;border-right:0.5pt solid #000000;border-bottom:1pt solid #000000;border-left:1pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c3{border-top:1.5pt solid #000000;border-right:0.5pt solid #000000;border-bottom:1pt solid #000000;border-left:0.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c4{border-top:1.5pt solid #000000;border-right:3px double #000000;border-bottom:1pt solid #000000;border-left:0.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c5{border-top:1.5pt solid #000000;border-right:3px double #000000;border-bottom:1pt solid #000000;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c6{border-top:1.5pt solid #000000;border-right:0.75pt solid #000000;border-bottom:1pt solid #000000;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c7{border-top:1.5pt solid #000000;border-right:1.5pt solid #000000;border-bottom:1pt solid #000000;border-left:0.75pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c8{border-top:1pt solid #000000;border-right:1pt solid #000000;border-bottom:1pt solid #000000;border-left:1.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c9{border-top:0.25pt solid #BFBFBF;border-right:0.5pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:1pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c10{border-top:0.25pt solid #BFBFBF;border-right:0.5pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:0.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c11{border-top:0.25pt solid #BFBFBF;border-right:3px double #000000;border-bottom:0.25pt solid #BFBFBF;border-left:0.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c12{border-top:0.25pt solid #BFBFBF;border-right:3px double #000000;border-bottom:0.25pt solid #BFBFBF;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c13{border-top:0.25pt solid #BFBFBF;border-right:0.75pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c14{border-top:0.25pt solid #BFBFBF;border-right:1.5pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:0.75pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c15{border-top:0.25pt solid #BFBFBF;border-right:1pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:1.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:top}
+.diario .c16{border-top:0.25pt solid #BFBFBF;border-right:0.5pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:1pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:top}
+.diario .c17{border-top:0.25pt solid #BFBFBF;border-right:0.5pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:0.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:top}
+.diario .c18{border-top:0.25pt solid #BFBFBF;border-right:3px double #000000;border-bottom:0.25pt solid #BFBFBF;border-left:0.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:top}
+.diario .c19{border-top:0.25pt solid #BFBFBF;border-right:3px double #000000;border-bottom:0.25pt solid #BFBFBF;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:top}
+.diario .c20{border-top:0.25pt solid #BFBFBF;border-right:0.75pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:top}
+.diario .c21{border-top:0.25pt solid #BFBFBF;border-right:1.5pt solid #000000;border-bottom:0.25pt solid #BFBFBF;border-left:0.75pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:top}
+.diario .c22{border-top:1pt solid #000000;border-right:1pt solid #000000;border-bottom:1.5pt solid #000000;border-left:1.5pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c23{border-top:1pt solid #000000;border-right:3px double #000000;border-bottom:1.5pt solid #000000;border-left:1pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c24{border-top:1pt solid #000000;border-right:3px double #000000;border-bottom:1.5pt solid #000000;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c25{border-top:1pt solid #000000;border-right:0.75pt solid #000000;border-bottom:1.5pt solid #000000;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+.diario .c26{border-top:1pt solid #000000;border-right:1.5pt solid #000000;border-bottom:1.5pt solid #000000;border-left:0.75pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}

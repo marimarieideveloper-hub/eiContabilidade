@@ -168,3 +168,29 @@
         display: block;
     }
 }
+
+
+/* TABELA DE LANÇAMENTOS (simples, sem cores) */
+
+.tabela-lancamentos {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: none;
+}
+
+.tabela-lancamentos th,
+.tabela-lancamentos td {
+    padding: 6px 8px;
+    border: 1px solid #000;
+    text-align: left;
+    vertical-align: top;
+    background: none;
+    color: inherit;
+}
+
+.exercicio .operacoes {
+    margin: 0 0 15px 20px;
+    line-height: 1.6;
+}

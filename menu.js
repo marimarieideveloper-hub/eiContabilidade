@@ -1,8 +1,8 @@
 // Menu do site: barra lateral no telemóvel (três pontinhos) e estado de login no cabeçalho.
 // Funciona em todas as páginas, em qualquer pasta, porque calcula os endereços a partir deste ficheiro.
 
-import { auth } from "./firebase-config.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+// A pesquisa e o menu não dependem do Firebase: se o Firebase falhar, o menu continua a funcionar.
+import "./pesquisa.js";
 
 const RAIZ = new URL(".", import.meta.url);
 const url = (caminho) => new URL(caminho, RAIZ).href;
@@ -38,7 +38,7 @@ painel.innerHTML = `
     </div>
     <div class="menu-lateral-links" role="navigation">
         <a href="${url("index.html")}"><i class="fa-solid fa-house"></i> Início</a>
-        <a href="#"><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</a>
+        <a href="#" data-pesquisa><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</a>
         <a href="${url("Cadastro/login.html")}" data-conta><i class="fa-solid fa-user"></i> <span>Entrar</span></a>
         <a href="${url("sobre_EI.html")}"><i class="fa-solid fa-circle-info"></i> Sobre</a>
     </div>
@@ -104,13 +104,22 @@ try {
     if (guardado) aplicarUtilizador(guardado);
 } catch (e) { /* sem acesso ao armazenamento local */ }
 
-onAuthStateChanged(auth, (user) => {
-    if (user) {
-        const nome = user.displayName || user.email || "Conta";
-        try { localStorage.setItem(CHAVE_NOME, nome); } catch (e) {}
-        aplicarUtilizador(nome);
-    } else {
-        try { localStorage.removeItem(CHAVE_NOME); } catch (e) {}
-        aplicarUtilizador(null);
+(async () => {
+    try {
+        const { auth } = await import("./firebase-config.js");
+        const { onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const nome = user.displayName || user.email || "Conta";
+                try { localStorage.setItem(CHAVE_NOME, nome); } catch (e) {}
+                aplicarUtilizador(nome);
+            } else {
+                try { localStorage.removeItem(CHAVE_NOME); } catch (e) {}
+                aplicarUtilizador(null);
+            }
+        });
+    } catch (e) {
+        console.warn("Não foi possível ligar ao Firebase:", e);
     }
-});
+})();

@@ -7,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criar conta</title>
     <link rel="stylesheet" href="../Estilos/style_cadastro.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
@@ -23,7 +25,7 @@
 
             <h2>Criar uma conta</h2>
 
-            <form action="#" method="post">
+            <form id="form-cadastro">
 
                 <div class="campo">
                     <label for="nome">Nome completo</label>
@@ -56,9 +58,18 @@
                         placeholder="Repete a tua palavra-passe" required>
                 </div>
 
-                <button type="submit">Criar conta</button>
+                <p id="mensagem" class="mensagem" role="alert"></p>
+
+                <button type="submit" id="btn-cadastro">Criar conta</button>
 
             </form>
+
+            <div class="separador"><span>ou</span></div>
+
+            <button type="button" id="btn-google" class="botao-google">
+                <i class="fa-brands fa-google"></i>
+                Continuar com Google
+            </button>
 
             <p class="login">
                 Já tens uma conta?
@@ -72,6 +83,8 @@
     <footer>
         <p>© 2026 eiContabilidade</p>
     </footer>
+
+    <script type="module" src="cadastro.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,113 @@
+/* Menu lateral do telemóvel (três pontinhos) */
+
+.menu-lateral,
+.menu-fundo {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    /* No telemóvel o cabeçalho só mostra os três pontinhos */
+    header nav > a {
+        display: none;
+    }
+
+    header nav .menu-mobile {
+        display: block;
+    }
+
+    header nav .menu-mobile i {
+        font-size: 22px;
+    }
+
+    .menu-fundo {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+        z-index: 998;
+    }
+
+    .menu-fundo.aberto {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-lateral {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: min(280px, 80vw);
+        background-color: #FFFFFF;
+        box-shadow: -4px 0 18px rgba(0, 0, 0, 0.2);
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0.25s ease;
+        z-index: 999;
+    }
+
+    .menu-lateral.aberto {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .menu-lateral-topo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        background-color: var(--azul-claro, #168BF2);
+        color: #FFFFFF;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+
+    .menu-lateral .menu-fechar {
+        border: none;
+        background: transparent;
+        color: #FFFFFF;
+        font-size: 1.4rem;
+        cursor: pointer;
+        padding: 4px 8px;
+    }
+
+    .menu-lateral-links {
+        display: flex;
+        flex-direction: column;
+        padding: 10px 0;
+    }
+
+    .menu-lateral-links a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 15px 22px;
+        color: #333333;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        border-bottom: 1px solid #EEEEEE;
+    }
+
+    .menu-lateral-links a i {
+        width: 22px;
+        text-align: center;
+        font-size: 18px;
+        color: var(--azul-claro, #168BF2);
+    }
+
+    .menu-lateral-links a:hover {
+        background-color: #F2F7FF;
+    }
+
+    body.menu-aberto {
+        overflow: hidden;
+    }
+}

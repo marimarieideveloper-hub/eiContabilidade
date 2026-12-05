@@ -1,6 +1,6 @@
 // Funções partilhadas pelas páginas de login, cadastro e recuperação
 
-import { db } from "../firebase-config.js";
+import { db } from "../firebase-db.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 export function traduzirErro(erro) {

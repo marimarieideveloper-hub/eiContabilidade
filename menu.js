@@ -1,0 +1,116 @@
+// Menu do site: barra lateral no telemóvel (três pontinhos) e estado de login no cabeçalho.
+// Funciona em todas as páginas, em qualquer pasta, porque calcula os endereços a partir deste ficheiro.
+
+import { auth } from "./firebase-config.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const RAIZ = new URL(".", import.meta.url);
+const url = (caminho) => new URL(caminho, RAIZ).href;
+const CHAVE_NOME = "ei_nome";
+
+// Carrega o CSS do menu
+const css = document.createElement("link");
+css.rel = "stylesheet";
+css.href = url("Estilos/style_menu.css");
+document.head.appendChild(css);
+
+function primeiroNome(nome) {
+    return (nome || "").trim().split(/\s+/)[0] || "Conta";
+}
+
+function escapar(texto) {
+    const d = document.createElement("div");
+    d.textContent = texto;
+    return d.innerHTML;
+}
+
+// ---------- Barra lateral (telemóvel) ----------
+
+const painel = document.createElement("aside");
+painel.className = "menu-lateral";
+painel.setAttribute("aria-hidden", "true");
+painel.innerHTML = `
+    <div class="menu-lateral-topo">
+        <span>Menu</span>
+        <button type="button" class="menu-fechar" aria-label="Fechar menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <div class="menu-lateral-links" role="navigation">
+        <a href="${url("index.html")}"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="#"><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</a>
+        <a href="${url("Cadastro/login.html")}" data-conta><i class="fa-solid fa-user"></i> <span>Entrar</span></a>
+        <a href="${url("sobre_EI.html")}"><i class="fa-solid fa-circle-info"></i> Sobre</a>
+    </div>
+`;
+
+const fundo = document.createElement("div");
+fundo.className = "menu-fundo";
+
+document.body.appendChild(fundo);
+document.body.appendChild(painel);
+
+function abrir() {
+    painel.classList.add("aberto");
+    fundo.classList.add("aberto");
+    painel.setAttribute("aria-hidden", "false");
+    document.body.classList.add("menu-aberto");
+}
+
+function fechar() {
+    painel.classList.remove("aberto");
+    fundo.classList.remove("aberto");
+    painel.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("menu-aberto");
+}
+
+document.querySelectorAll("header .menu-mobile").forEach((botao) => {
+    botao.addEventListener("click", abrir);
+});
+painel.querySelector(".menu-fechar").addEventListener("click", fechar);
+fundo.addEventListener("click", fechar);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+painel.querySelectorAll("a").forEach((a) => a.addEventListener("click", fechar));
+
+// Se o ecrã crescer para PC com o menu aberto, fecha-o
+window.matchMedia("(min-width: 701px)").addEventListener("change", (e) => { if (e.matches) fechar(); });
+
+// ---------- Estado de login ("Entrar" <-> nome do utilizador) ----------
+
+function ligacoesDeConta() {
+    return [
+        ...document.querySelectorAll('header nav a[href$="Cadastro/login.html"]'),
+        ...painel.querySelectorAll("a[data-conta]")
+    ];
+}
+
+function aplicarUtilizador(nome) {
+    ligacoesDeConta().forEach((a) => {
+        if (nome) {
+            a.href = url("conta.html");
+            a.innerHTML = `<i class="fa-solid fa-circle-user"></i> <span>${escapar(primeiroNome(nome))}</span>`;
+            a.title = "A minha conta";
+        } else {
+            a.href = url("Cadastro/login.html");
+            a.innerHTML = `<i class="fa-solid fa-user"></i> <span>Entrar</span>`;
+            a.removeAttribute("title");
+        }
+    });
+}
+
+// Mostra logo o nome guardado, para o cabeçalho não "piscar" enquanto o Firebase confirma
+try {
+    const guardado = localStorage.getItem(CHAVE_NOME);
+    if (guardado) aplicarUtilizador(guardado);
+} catch (e) { /* sem acesso ao armazenamento local */ }
+
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        const nome = user.displayName || user.email || "Conta";
+        try { localStorage.setItem(CHAVE_NOME, nome); } catch (e) {}
+        aplicarUtilizador(nome);
+    } else {
+        try { localStorage.removeItem(CHAVE_NOME); } catch (e) {}
+        aplicarUtilizador(null);
+    }
+});

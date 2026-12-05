@@ -3,7 +3,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBqQuFRlT9eM24Viq9ivx_imtHXXWhA88U",
@@ -14,7 +13,6 @@ const firebaseConfig = {
     appId: "1:1001558165052:web:9bd853bf1b6a1ec6056539"
 };
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
-export const db = getFirestore(app);

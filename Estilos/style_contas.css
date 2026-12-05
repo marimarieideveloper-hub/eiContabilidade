@@ -1,0 +1,149 @@
+/* Página da conta */
+
+.conta-caixa {
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 520px;
+    margin: 30px auto;
+}
+
+.conta-caixa h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.35rem;
+    color: var(--azul-escuro, #1D52F2);
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.conta-plano {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666666;
+    margin-bottom: 26px;
+}
+
+.conta-caixa .campo {
+    margin-bottom: 18px;
+}
+
+.conta-caixa .campo label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.conta-caixa .campo input,
+.conta-caixa .campo select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    outline: none;
+    font-size: 0.9rem;
+    background-color: #FFFFFF;
+    font-family: inherit;
+}
+
+.conta-caixa .campo input:focus,
+.conta-caixa .campo select:focus {
+    border-color: #1D52F2;
+}
+
+.conta-caixa .campo input[readonly] {
+    background-color: #F2F2F2;
+    color: #666666;
+}
+
+.conta-caixa .dica {
+    display: block;
+    font-size: 0.78rem;
+    color: #888888;
+    margin-top: 6px;
+}
+
+.conta-caixa h3 {
+    font-size: 1rem;
+    margin: 26px 0 16px;
+    color: #333333;
+}
+
+.conta-caixa .btn-principal,
+.conta-caixa .btn-sair {
+    width: 100%;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.conta-caixa .btn-principal {
+    background-color: #1D52F2;
+    color: #FFFFFF;
+    border: none;
+}
+
+.conta-caixa .btn-principal:hover {
+    background-color: #1644D5;
+}
+
+.conta-caixa .btn-sair {
+    margin-top: 12px;
+    background-color: #FFFFFF;
+    color: #B3261E;
+    border: 1px solid #E3B4B1;
+}
+
+.conta-caixa .btn-sair:hover {
+    background-color: #FDECEC;
+}
+
+.conta-caixa button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.conta-caixa .mensagem {
+    display: none;
+    margin-bottom: 16px;
+    padding: 11px 13px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.conta-caixa .mensagem.erro,
+.conta-caixa .mensagem.sucesso {
+    display: block;
+}
+
+.conta-caixa .mensagem.erro {
+    background-color: #FDECEC;
+    color: #B3261E;
+    border: 1px solid #F5C2C0;
+}
+
+.conta-caixa .mensagem.sucesso {
+    background-color: #EAF6EC;
+    color: #1E6B2E;
+    border: 1px solid #BFE0C5;
+}
+
+#carregando {
+    text-align: center;
+    color: #666666;
+    padding: 30px 0;
+}
+
+#form-conta {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .conta-caixa {
+        padding: 24px 18px;
+        margin: 20px auto;
+    }
+}

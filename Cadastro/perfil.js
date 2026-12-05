@@ -1,4 +1,5 @@
-import { auth, db } from "../firebase-config.js";
+import { auth } from "../firebase-config.js";
+import { db } from "../firebase-db.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { traduzirErro, mostrarMensagem } from "./auth-comum.js";
@@ -43,7 +44,6 @@ form.addEventListener("submit", async (evento) => {
             academico: {
                 instituicao,
                 ano: document.getElementById("ano").value,
-                condicao: document.getElementById("condicao").value,
                 regime: document.getElementById("regime").value,
                 situacao: document.getElementById("situacao").value
             },

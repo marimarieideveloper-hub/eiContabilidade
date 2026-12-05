@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A minha conta</title>
+
+    <link rel="shortcut icon" href="imagens/eicontabilidade ico.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="Estilos/style_eiContabilidade.css">
+    <link rel="stylesheet" href="Estilos/style_conta.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+<body>
+
+     <header>
+
+        <div class="logo">
+            <img src="imagens/logo.png" alt="logo de eiContabilidade">
+            <span>EIContabilidade</span>
+        </div>
+        
+        <nav>
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Início
+            </a>
+
+            <a href="" class="menu-pc">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <a href="Cadastro/login.html" class="menu-pc">
+                <i class="fa-solid fa-user"></i>
+                Entrar
+            </a>
+
+            <a href="../eiContabilidade/sobre_EI.html">
+                <i class="fa-solid fa-circle-info"></i>
+                Sobre
+            </a>
+
+            <button class="menu-mobile" aria-label="Abrir menu">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <h1>
+                A minha conta
+            </h1>
+
+            <p>
+                Vê e altera os teus dados
+            </p>
+
+        </section>
+
+        <section class="conta-caixa">
+
+            <h2>Os teus dados</h2>
+            <p class="conta-plano" id="plano"></p>
+
+            <p id="carregando">A carregar...</p>
+
+            <form id="form-conta">
+
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" readonly>
+                    <span class="dica">O e-mail não pode ser alterado aqui.</span>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Número de telefone (opcional)</label>
+                    <input type="tel" id="telefone" placeholder="Introduz o teu número">
+                </div>
+
+                <h3>Dados académicos</h3>
+
+                <div class="campo">
+                    <label for="instituicao">Instituição de ensino</label>
+                    <select id="instituicao" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="ISCAM">ISCAM</option>
+                        <option value="Outra">Outra instituição</option>
+                    </select>
+                </div>
+
+                <div class="campo" id="campo-outra" style="display:none">
+                    <label for="instituicao-outra">Qual instituição?</label>
+                    <input type="text" id="instituicao-outra" placeholder="Escreve o nome da instituição">
+                </div>
+
+                <div class="campo">
+                    <label for="ano">Ano académico</label>
+                    <select id="ano" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="1.º">1.º ano</option>
+                        <option value="2.º">2.º ano</option>
+                        <option value="3.º">3.º ano</option>
+                        <option value="4.º">4.º ano</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="regime">Regime de estudo</label>
+                    <select id="regime" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="Laboral">Laboral</option>
+                        <option value="Pós-laboral">Pós-laboral</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="situacao">Situação académica</label>
+                    <select id="situacao" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="Estudante">Estudante</option>
+                        <option value="Profissional">Profissional</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <p id="mensagem" class="mensagem" role="alert"></p>
+
+                <button type="submit" id="btn-guardar" class="btn-principal">Guardar alterações</button>
+
+                <button type="button" id="btn-sair" class="btn-sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair da conta
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p> © 2026 EI Contabilidade </p>
+        <p> Desenvolvido por Mariano Pedro Muendane </p>
+
+    </footer>
+    
+    <script type="module" src="menu.js"></script>
+
+    <script type="module" src="conta.js"></script>
+    <script type="module" src="menu.js"></script>
+
+</body>
+</html>

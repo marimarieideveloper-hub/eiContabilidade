@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completa o teu perfil</title>
+    <link rel="stylesheet" href="../Estilos/style_cadastro.css">
+</head>
+
+<body>
+
+    <main class="cadastro-container">
+
+        <div class="logo">
+            <img src="../imagens/logo.png" alt="Logo eiContabilidade">
+            <span>eiContabilidade</span>
+        </div>
+
+        <section class="cadastro-box">
+
+            <h2>Conta-nos sobre os teus estudos</h2>
+
+            <p class="texto-ajuda">
+                Isto ajuda-nos a preparar conteúdos para o teu nível. Leva menos de um minuto.
+            </p>
+
+            <form id="form-perfil">
+
+                <div class="campo">
+                    <label for="instituicao">Instituição de ensino</label>
+                    <select id="instituicao" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="ISCAM">ISCAM</option>
+                        <option value="Outra">Outra instituição</option>
+                    </select>
+                </div>
+
+                <div class="campo" id="campo-outra" style="display:none">
+                    <label for="instituicao-outra">Qual instituição?</label>
+                    <input type="text" id="instituicao-outra"
+                        placeholder="Escreve o nome da instituição">
+                </div>
+
+                <div class="campo">
+                    <label for="ano">Ano académico</label>
+                    <select id="ano" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="1.º">1.º ano</option>
+                        <option value="2.º">2.º ano</option>
+                        <option value="3.º">3.º ano</option>
+                        <option value="4.º">4.º ano</option>
+                        <option value="5.º">5.º ano</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="condicao">Condição</label>
+                    <select id="condicao" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="Novo aluno">Novo aluno</option>
+                        <option value="Repetente">Repetente</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="regime">Regime de estudo</label>
+                    <select id="regime" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="Laboral">Laboral</option>
+                        <option value="Pós-laboral">Pós-laboral</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="situacao">Situação académica</label>
+                    <select id="situacao" required>
+                        <option value="" disabled selected>Seleciona</option>
+                        <option value="Estudante">Estudante</option>
+                        <option value="Profissional">Profissional</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <p id="mensagem" class="mensagem" role="alert"></p>
+
+                <button type="submit" id="btn-perfil">Guardar e continuar</button>
+
+            </form>
+
+            <p class="login">
+                <a href="../temas.html">Preencher mais tarde</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 eiContabilidade</p>
+    </footer>
+
+    <script type="module" src="perfil.js"></script>
+
+</body>
+</html>

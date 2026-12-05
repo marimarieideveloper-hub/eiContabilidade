@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cada utilizador só lê e altera o seu próprio documento.
+    // O campo "plano" só pode ser alterado por ti no painel do Firebase
+    // (ou, mais tarde, pelo servidor de pagamentos), nunca pelo utilizador.
+    match /utilizadores/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.data.plano == 'gratuito';
+
+      allow update: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.data.plano == resource.data.plano;
+
+      allow delete: if false;
+    }
+  }
+}

@@ -136,3 +136,86 @@ footer {
         height: 35px;
     }
 }
+
+
+/* MENSAGENS, GOOGLE E SELECTS (Firebase) */
+
+.mensagem {
+    display: none;
+    margin-bottom: 18px;
+    padding: 11px 13px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.mensagem.erro,
+.mensagem.sucesso {
+    display: block;
+}
+
+.mensagem.erro {
+    background-color: #FDECEC;
+    color: #B3261E;
+    border: 1px solid #F5C2C0;
+}
+
+.mensagem.sucesso {
+    background-color: #EAF6EC;
+    color: #1E6B2E;
+    border: 1px solid #BFE0C5;
+}
+
+.texto-ajuda {
+    font-size: 0.88rem;
+    color: #666;
+    text-align: center;
+    margin: -14px 0 24px;
+    line-height: 1.45;
+}
+
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 18px;
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #ddd;
+}
+
+.cadastro-box .botao-google {
+    background-color: white;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.cadastro-box .botao-google:hover {
+    background-color: #F5F5F5;
+}
+
+.cadastro-box button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.campo select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 0.9rem;
+    background-color: white;
+}
+
+.campo select:focus {
+    border-color: #1D52F2;
+}

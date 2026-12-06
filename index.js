@@ -25,7 +25,7 @@ const { ErroNegocio } = require('./src/erros');
 
 initializeApp();
 
-const REGIAO = 'europe-west1';
+const REGIAO = 'africa-south1';   // Joanesburgo (a mesma região do Firestore)
 
 const PAGAR_API_KEY = defineSecret('PAGAR_API_KEY');
 const PAGAR_SIGNING_SECRET = defineSecret('PAGAR_SIGNING_SECRET');

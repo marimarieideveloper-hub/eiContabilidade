@@ -1,6 +1,20 @@
 # Backend de pagamentos (Pagar API) — eiContabilidade
 
-Fase 1: backend + testes locais. **Nada disto está publicado.** O site continua igual.
+Fase 1: backend + testes locais. Fase 2: páginas do site (planos e histórico). **Nada disto está publicado.**
+Região das funções: `africa-south1` (Joanesburgo). Planos activos: mensal e semestral.
+
+### Site (fase 2)
+
+| Ficheiro | Para quê |
+|---|---|
+| `pagamentos-config.js` | **interruptor** `PAGAMENTOS_ACTIVOS` (começa em `false`) e região das funções |
+| `planos.html` + `planos.js` | escolher plano, método e telefone; acompanhar o pagamento (escuta o Firestore, sem consultar a Pagar) |
+| `conta-pagamentos.js` | subscrição e histórico na página da conta |
+| `firebase-funcoes.js` | liga o site às funções (`criarPagamento`, `verificarPagamento`, `listarPlanos`) |
+
+Com `PAGAMENTOS_ACTIVOS = false` a página de planos mostra só os preços (botões desactivados) e a conta não mostra histórico.
+**Só mudar para `true` depois de:** publicar as funções (plano Blaze), publicar `firestore.rules` e semear/validar em TEST.
+O site só envia `planoId`, `metodo` e `telefone`; o preço vem sempre do backend.
 
 Segue exclusivamente o guia oficial: https://pagar.co.mz/docs/ai-integration.md
 
@@ -15,7 +29,7 @@ Segue exclusivamente o guia oficial: https://pagar.co.mz/docs/ai-integration.md
 | `reconciliarPagamentos` | agendada, 5 em 5 min | consulta pedidos pendentes (`GET /payments/...`) |
 | `expirarSubscricoes` | agendada, diária 03:00 | fecha subscrições vencidas |
 
-Planos (em `src/config.js`, **única fonte de preços**): Mensal 99 MT/30 dias, Semestral 499 MT/180 dias, Anual 899 MT/365 dias.
+Planos (em `src/config.js`, **única fonte de preços**): Mensal 99 MT/30 dias e Semestral 499 MT/180 dias (o plano anual está desactivado por agora).
 O site só envia `planoId`, `metodo` e `telefone`. Qualquer valor enviado é ignorado.
 
 ## Regras de segurança implementadas

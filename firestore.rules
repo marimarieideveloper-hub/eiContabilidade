@@ -19,5 +19,27 @@ service cloud.firestore {
 
       allow delete: if false;
     }
+
+    // ---------- Pagamentos e subscrições (Pagar API) ----------
+    // Escritos APENAS pelo backend (Admin SDK ignora estas regras). O aluno só lê o que é seu.
+
+    match /pagamentos/{id} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /subscricoes/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Uso interno do backend: ninguém no site lê nem escreve.
+    match /eventosWebhook/{id} {
+      allow read, write: if false;
+    }
+
+    match /estadoPagamentoAluno/{uid} {
+      allow read, write: if false;
+    }
   }
 }

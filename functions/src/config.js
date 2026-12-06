@@ -4,8 +4,8 @@
 // só envia o identificador do plano, e o backend procura aqui o preço e a duração.
 const PLANOS = Object.freeze({
     mensal: Object.freeze({ id: 'mensal', nome: 'Mensal', valorMzn: 99, dias: 30 }),
-    semestral: Object.freeze({ id: 'semestral', nome: 'Semestral', valorMzn: 499, dias: 180 }),
-    anual: Object.freeze({ id: 'anual', nome: 'Anual', valorMzn: 899, dias: 365 })
+    semestral: Object.freeze({ id: 'semestral', nome: 'Semestral', valorMzn: 499, dias: 180 })
+    // Plano anual (899 MT / 365 dias) desactivado por agora: para o reactivar, basta voltar a acrescentá-lo aqui.
 });
 
 // Prefixos aceites por método (guia da Pagar, secção 8)

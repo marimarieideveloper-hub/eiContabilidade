@@ -1,0 +1,361 @@
+/* Planos, estado do pagamento, subscrição e histórico */
+
+.planos-caixa {
+    max-width: 640px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.aviso {
+    display: none;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.aviso.info,
+.aviso.erro {
+    display: block;
+}
+
+.aviso.info {
+    background-color: #EEF4FF;
+    color: #1D3E9A;
+    border: 1px solid #C9D9FB;
+}
+
+.aviso.erro {
+    background-color: #FDECEC;
+    color: #B3261E;
+    border: 1px solid #F5C2C0;
+}
+
+.aviso a {
+    font-weight: 700;
+    color: inherit;
+}
+
+.planos-grelha {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.plano {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 12px;
+    background-color: #FFFFFF;
+    border: 2px solid #DDDDDD;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plano:hover:not(:disabled) {
+    border-color: #1D52F2;
+}
+
+.plano.escolhido {
+    border-color: #1D52F2;
+    box-shadow: 0 0 0 3px rgba(29, 82, 242, 0.15);
+}
+
+.plano:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.plano-nome {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #333333;
+}
+
+.plano-preco {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: #1D52F2;
+}
+
+.plano-duracao {
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+.passo {
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.passo h3 {
+    font-size: 1rem;
+    margin-bottom: 14px;
+    color: #333333;
+}
+
+.metodos {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.metodo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid #DDDDDD;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.metodo:has(input:checked) {
+    border-color: #1D52F2;
+    background-color: #F2F6FF;
+}
+
+.passo .campo {
+    margin-bottom: 16px;
+}
+
+.passo .campo label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.passo .campo input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    outline: none;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.passo .campo input:focus {
+    border-color: #1D52F2;
+}
+
+.dica {
+    display: block;
+    font-size: 0.78rem;
+    color: #888888;
+    margin-top: 6px;
+}
+
+.passo .mensagem {
+    display: none;
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.passo .mensagem.erro {
+    display: block;
+    background-color: #FDECEC;
+    color: #B3261E;
+    border: 1px solid #F5C2C0;
+}
+
+.btn-principal {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1D52F2;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-principal:hover:not(:disabled) {
+    background-color: #1644D5;
+}
+
+.btn-principal:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Estado do pagamento */
+
+.estado {
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    border: 1px solid #C9D9FB;
+    background-color: #EEF4FF;
+}
+
+.estado.sucesso {
+    background-color: #EAF6EC;
+    border-color: #BFE0C5;
+}
+
+.estado.erro {
+    background-color: #FDECEC;
+    border-color: #F5C2C0;
+}
+
+.estado-titulo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.estado-texto {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #444444;
+    margin-bottom: 16px;
+}
+
+.estado-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-secundario,
+.btn-link {
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.btn-secundario {
+    background-color: #FFFFFF;
+    color: #1D52F2;
+    border: 1px solid #1D52F2;
+}
+
+.btn-secundario:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-link {
+    background-color: #1D52F2;
+    color: #FFFFFF;
+    border: 1px solid #1D52F2;
+}
+
+/* Conta: subscrição e histórico */
+
+.subscricao .sub-titulo {
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.subscricao .sub-titulo.ok { color: #1E6B2E; }
+.subscricao .sub-titulo.sem { color: #666666; }
+
+.subscricao .sub-detalhe {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #666666;
+    margin: 6px 0 14px;
+}
+
+.subscricao .btn-link {
+    display: block;
+    text-align: center;
+}
+
+.titulo-historico {
+    margin: 26px 0 12px;
+    font-size: 1rem;
+}
+
+.historico {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pag-item,
+.historico .vazio {
+    padding: 14px 0;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.historico .vazio {
+    color: #888888;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.pag-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.pag-meio {
+    font-size: 0.9rem;
+    color: #444444;
+    margin-top: 4px;
+}
+
+.pag-fim {
+    font-size: 0.8rem;
+    color: #888888;
+    margin-top: 2px;
+}
+
+.pag-recibo {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1D52F2;
+}
+
+.badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge.ok { background-color: #EAF6EC; color: #1E6B2E; }
+.badge.espera { background-color: #FFF6DD; color: #8A6100; }
+.badge.erro { background-color: #FDECEC; color: #B3261E; }
+
+@media (max-width: 480px) {
+    .planos-grelha {
+        grid-template-columns: 1fr;
+    }
+
+    .passo,
+    .estado {
+        padding: 18px;
+    }
+}

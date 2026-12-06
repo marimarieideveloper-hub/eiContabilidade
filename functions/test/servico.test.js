@@ -135,8 +135,8 @@ test('webhook válido + consulta PAID: activa 30 dias, marca plano pago, guarda 
     assert.equal(ctx.repo.estados.get(ALUNO).abertoId, null);
 });
 
-test('durações: semestral 180 dias e anual 365 dias', async () => {
-    for (const [planoId, dias] of [['semestral', 180], ['anual', 365]]) {
+test('duração: semestral 180 dias', async () => {
+    for (const [planoId, dias] of [['semestral', 180]]) {
         const ctx = montar();
         const { pg } = await pagamentoCriado(ctx, { planoId });
         ctx.pagar.definirEstado('pay_1', 'PAID');
@@ -434,8 +434,8 @@ test('os registos não vão para o log com telefone completo', async () => {
     assert.equal(JSON.stringify(ctx.logs).includes('840000001'), false);
 });
 
-test('listarPlanos devolve os três planos', () => {
+test('listarPlanos devolve só os planos mensal e semestral', () => {
     const { s } = montar();
     assert.deepEqual(s.listarPlanos().map((p) => [p.id, p.valorMzn, p.dias]),
-        [['mensal', 99, 30], ['semestral', 499, 180], ['anual', 899, 365]]);
+        [['mensal', 99, 30], ['semestral', 499, 180]]);
 });

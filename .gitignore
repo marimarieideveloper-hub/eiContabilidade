@@ -1,0 +1,15 @@
+# Dependências
+node_modules/
+
+# Segredos e configuração local — NUNCA no Git
+.env
+.env.*
+.secret.local
+functions/.secret.local
+functions/.env*
+
+# Firebase local
+.firebase/
+firebase-debug.log
+ui-debug.log
+firestore-debug.log

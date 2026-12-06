@@ -12,8 +12,8 @@ test('valores: 20 e 40000 aceites; 19, 40001, decimais e não-números rejeitado
     }
 });
 
-test('os três planos têm preço dentro dos limites da Pagar', () => {
-    assert.deepEqual(Object.values(PLANOS).map((p) => [p.valorMzn, p.dias]), [[99, 30], [499, 180], [899, 365]]);
+test('os planos têm preço dentro dos limites da Pagar', () => {
+    assert.deepEqual(Object.values(PLANOS).map((p) => [p.valorMzn, p.dias]), [[99, 30], [499, 180]]);
     for (const p of Object.values(PLANOS)) assert.doesNotThrow(() => validarValor(p.valorMzn));
 });
 
@@ -35,12 +35,12 @@ test('telefone do método errado, curto ou com letras é rejeitado', () => {
 });
 
 test('pedido: plano desconhecido (incluindo chaves especiais) é rejeitado', () => {
-    for (const mau of ['gratis', '', undefined, '__proto__', 'constructor', 'toString']) {
+    for (const mau of ['gratis', 'anual', '', undefined, '__proto__', 'constructor', 'toString']) {
         assert.throws(() => validarPedido({ planoId: mau, metodo: 'MPESA', telefone: '840000001' }),
             { codigo: 'PLANO_INVALIDO' }, String(mau));
     }
-    const ok = validarPedido({ planoId: 'anual', metodo: 'EMOLA', telefone: '860000001' });
-    assert.equal(ok.plano.valorMzn, 899);
+    const ok = validarPedido({ planoId: 'semestral', metodo: 'EMOLA', telefone: '860000001' });
+    assert.equal(ok.plano.valorMzn, 499);
 });
 
 test('referência: só letras, números, ponto, underscore, dois-pontos e hífen', () => {

@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="Estilos/style_eiContabilidade.css">
     <link rel="stylesheet" href="Estilos/style_contas.css">
+    <link rel="stylesheet" href="Estilos/style_planos.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,10 +23,10 @@
 
      <header>
 
-        <a class="logo" href="index.html" aria-label="Página inicial do eiContabilidade" style="text-decoration: none;">
+        <div class="logo">
             <img src="imagens/logo.png" alt="logo de eiContabilidade">
             <span>EIContabilidade</span>
-        </a>
+        </div>
         
         <nav>
 
@@ -65,7 +66,7 @@
             </h1>
 
             <p>
-                Veja e altere seus dados
+                Vê e altera os teus dados
             </p>
 
         </section>
@@ -154,6 +155,19 @@
 
         </section>
 
+
+        <section class="conta-caixa" id="secao-pagamentos" style="display:none">
+
+            <h2>A minha subscrição</h2>
+
+            <div id="subscricao" class="subscricao">A carregar...</div>
+
+            <h3 class="titulo-historico">Histórico de pagamentos</h3>
+
+            <ul id="historico" class="historico"></ul>
+
+        </section>
+
     </main>
 
     <footer>
@@ -166,6 +180,7 @@
     <script type="module" src="menu.js"></script>
 
     <script type="module" src="conta.js"></script>
+    <script type="module" src="conta-pagamentos.js"></script>
     <script type="module" src="menu.js"></script>
 
 </body>

@@ -258,3 +258,189 @@
 .diario .c24{border-top:1pt solid #000000;border-right:3px double #000000;border-bottom:1.5pt solid #000000;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
 .diario .c25{border-top:1pt solid #000000;border-right:0.75pt solid #000000;border-bottom:1.5pt solid #000000;border-left:3px double #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
 .diario .c26{border-top:1pt solid #000000;border-right:1.5pt solid #000000;border-bottom:1.5pt solid #000000;border-left:0.75pt solid #000000;padding:1.5pt 2.5pt 1.5pt 2.5pt;vertical-align:middle}
+
+
+/* NÚMEROS INTERACTIVOS DO DIÁRIO GERAL */
+.diario .numero-operacao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 2px 7px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #1D52F2;
+    font: inherit;
+    font-size: 17pt;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .18s, color .18s, transform .18s;
+}
+.diario .numero-operacao:hover,
+.diario .numero-operacao:focus-visible {
+    background: #eaf0ff;
+    color: #1644D5;
+    outline: 2px solid #1D52F2;
+    outline-offset: 1px;
+}
+.diario .numero-operacao:active {
+    transform: scale(.96);
+}
+
+/* PAINEL DE EXPLICAÇÃO */
+body.explicacao-aberta {
+    overflow: hidden;
+}
+.explicacao-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(12, 22, 45, .58);
+}
+.explicacao-overlay.ativo {
+    display: flex;
+}
+.explicacao-dialog {
+    width: min(760px, 100%);
+    max-height: min(82vh, 780px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 22px 70px rgba(0,0,0,.25);
+}
+.explicacao-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 24px 14px;
+    border-bottom: 1px solid #e9edf5;
+}
+.explicacao-etiqueta {
+    display: block;
+    margin-bottom: 6px;
+    color: #1D52F2;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+.explicacao-topo h2 {
+    color: #17233b;
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+.fechar-explicacao {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #f0f3f8;
+    color: #334155;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.fechar-explicacao:hover {
+    background: #e2e8f0;
+}
+.explicacao-ajuda {
+    padding: 13px 24px 0;
+    color: #64748b;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+.explicacao-navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 14px 24px;
+}
+.explicacao-navegacao button {
+    padding: 7px 11px;
+    border: 1px solid #dbe3f0;
+    border-radius: 20px;
+    background: #fff;
+    color: #475569;
+    font-size: .78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.explicacao-navegacao button[aria-pressed="true"] {
+    border-color: #1D52F2;
+    background: #1D52F2;
+    color: #fff;
+}
+.explicacao-corpo {
+    overflow-y: auto;
+    padding: 4px 24px 24px;
+    overscroll-behavior: contain;
+}
+.explicacao-item h3 {
+    margin: 8px 0 12px;
+    color: #17233b;
+    font-size: 1.08rem;
+    line-height: 1.4;
+}
+.explicacao-item h4 {
+    margin: 18px 0 8px;
+    color: #1D52F2;
+    font-size: .92rem;
+}
+.explicacao-item p,
+.explicacao-item li {
+    color: #475569;
+    font-size: .9rem;
+    line-height: 1.65;
+}
+.explicacao-item ul {
+    display: grid;
+    gap: 10px;
+    margin: 13px 0 0;
+    padding-left: 20px;
+}
+.explicacao-item li strong {
+    color: #1e293b;
+}
+@media (max-width: 600px) {
+    .explicacao-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+    .explicacao-dialog {
+        width: 100%;
+        max-height: 91vh;
+        border-radius: 18px 18px 0 0;
+    }
+    .explicacao-topo {
+        padding: 18px 18px 12px;
+    }
+    .explicacao-topo h2 {
+        font-size: 1.08rem;
+    }
+    .explicacao-ajuda {
+        padding: 12px 18px 0;
+        font-size: .8rem;
+    }
+    .explicacao-navegacao {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 12px 18px;
+    }
+    .explicacao-navegacao button {
+        flex: 0 0 auto;
+    }
+    .explicacao-corpo {
+        padding: 2px 18px 24px;
+    }
+    .explicacao-item h3 {
+        font-size: 1rem;
+    }
+}

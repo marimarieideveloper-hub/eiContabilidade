@@ -219,3 +219,46 @@ footer {
 .campo select:focus {
     border-color: #1D52F2;
 }
+
+
+/* BOTÃO DE REGRESSO AO LOGIN */
+.cadastro-container {
+    position: relative;
+}
+
+.voltar-login {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d7dce5;
+    border-radius: 50%;
+    background: #fff;
+    color: #1D52F2;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    transition: background .2s, transform .2s;
+}
+
+.voltar-login:hover {
+    background: #edf2ff;
+    transform: translateY(-2px);
+}
+
+.logo {
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .voltar-login {
+        top: 18px;
+        left: 0;
+        width: 36px;
+        height: 36px;
+    }
+}

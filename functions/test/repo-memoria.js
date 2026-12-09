@@ -62,7 +62,11 @@ class RepoMemoria {
         this.pagamentos.set(id, { ...(this.pagamentos.get(id) || {}), ...clone(parcial) });
     }
     async procurarPagamentoPorPagarId(pagarId) {
-        for (const [id, pg] of this.pagamentos) if (pg.pagarId === pagarId) return { id, ...clone(pg) };
+        for (const [id, pg] of this.pagamentos) {
+            if (pg.pagarId === pagarId || (Array.isArray(pg.pagarIds) && pg.pagarIds.includes(pagarId))) {
+                return { id, ...clone(pg) };
+            }
+        }
         return null;
     }
     async listarPorEstados(estados, limite) {

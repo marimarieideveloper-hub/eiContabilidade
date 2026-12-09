@@ -71,8 +71,11 @@ function criarRepoFirestore(db) {
         },
 
         async procurarPagamentoPorPagarId(pagarId) {
-            const q = await pagamentos().where('pagarId', '==', pagarId).limit(1).get();
-            return q.empty ? null : comId(q.docs[0]);
+            const actual = await pagamentos().where('pagarId', '==', pagarId).limit(1).get();
+            if (!actual.empty) return comId(actual.docs[0]);
+
+            const historico = await pagamentos().where('pagarIds', 'array-contains', pagarId).limit(1).get();
+            return historico.empty ? null : comId(historico.docs[0]);
         },
 
         async listarPorEstados(listaEstados, limite) {

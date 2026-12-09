@@ -1,4 +1,4 @@
-import { auth } from "./firebase-config.js";
+﻿import { auth } from "./firebase-config.js";
 import { db } from "./firebase-db.js";
 import { chamar } from "./firebase-funcoes.js";
 import { PAGAMENTOS_ACTIVOS } from "./pagamentos-config.js";
@@ -13,8 +13,8 @@ const erroForm = $("erro-form");
 const btnPagar = $("btn-pagar");
 const estado = $("estado");
 
-// Só para mostrar os planos enquanto os pagamentos estão desligados.
-// A cobrança usa SEMPRE o preço do backend: o site só envia o identificador do plano.
+// SÃ³ para mostrar os planos enquanto os pagamentos estÃ£o desligados.
+// A cobranÃ§a usa SEMPRE o preÃ§o do backend: o site sÃ³ envia o identificador do plano.
 const PLANOS_VISUAIS = [
     { id: "mensal", nome: "Mensal", valorMzn: 99, dias: 30 },
     { id: "semestral", nome: "Semestral", valorMzn: 499, dias: 180 }
@@ -22,8 +22,8 @@ const PLANOS_VISUAIS = [
 
 const NOMES_METODO = { MPESA: "M-Pesa", EMOLA: "e-Mola" };
 const DICAS = {
-    MPESA: "M-Pesa: números que começam por 84 ou 85.",
-    EMOLA: "e-Mola: números que começam por 86, 87 ou 88."
+    MPESA: "M-Pesa: nÃºmeros que comeÃ§am por 84 ou 85.",
+    EMOLA: "e-Mola: nÃºmeros que comeÃ§am por 86, 87 ou 88."
 };
 
 let planos = [];
@@ -82,7 +82,7 @@ function actualizarBotao() {
     texto(btnPagar, p ? `Pagar ${p.valorMzn} MT` : "Pagar");
 }
 
-// ---------- Formulário ----------
+// ---------- FormulÃ¡rio ----------
 
 function metodoEscolhido() { return form.querySelector('input[name="metodo"]:checked').value; }
 
@@ -94,9 +94,9 @@ function normalizarTelefone(t) {
     return /^\d{9}$/.test(n) ? n : null;
 }
 
-// Validação só para ajudar o aluno; o backend valida tudo outra vez.
+// ValidaÃ§Ã£o sÃ³ para ajudar o aluno; o backend valida tudo outra vez.
 function validarLocal(metodo, tel) {
-    if (!tel) return "Escreve um número com 9 dígitos.";
+    if (!tel) return "Escreve um nÃºmero com 9 dÃ­gitos.";
     const prefixos = metodo === "MPESA" ? ["84", "85"] : ["86", "87", "88"];
     if (!prefixos.includes(tel.slice(0, 2))) return DICAS[metodo];
     return null;
@@ -123,12 +123,12 @@ form.addEventListener("submit", async (e) => {
     texto(btnPagar, "A enviar...");
 
     try {
-        // Só estes três campos seguem para o backend.
+        // SÃ³ estes trÃªs campos seguem para o backend.
         const r = await chamar("criarPagamento")({ planoId: planoEscolhido, metodo, telefone });
         acompanhar(r.data.pagamentoId, r.data);
     } catch (erro) {
         const id = erro && erro.details && erro.details.pagamentoId;
-        if (id) { acompanhar(id, null); return; }          // já havia um pagamento em curso: retoma-o
+        if (id) { acompanhar(id, null); return; }          // jÃ¡ havia um pagamento em curso: retoma-o
         mostrarErroForm(mensagemDeErro(erro));
         btnPagar.disabled = false;
         actualizarBotao();
@@ -143,10 +143,10 @@ function mostrarErroForm(msg) {
 function mensagemDeErro(erro) {
     const codigo = erro && erro.code;
     if (codigo === "functions/not-found" || codigo === "functions/unavailable" || codigo === "functions/internal") {
-        return "Os pagamentos estão temporariamente indisponíveis. Tenta novamente mais tarde.";
+        return "Os pagamentos estÃ£o temporariamente indisponÃ­veis. Tenta novamente mais tarde.";
     }
-    if (codigo === "functions/unauthenticated") return "Inicia sessão para continuar.";
-    return (erro && erro.message) || "Não foi possível iniciar o pagamento. Tenta novamente.";
+    if (codigo === "functions/unauthenticated") return "Inicia sessÃ£o para continuar.";
+    return (erro && erro.message) || "NÃ£o foi possÃ­vel iniciar o pagamento. Tenta novamente.";
 }
 
 // ---------- Acompanhar o pagamento (sem consultar a Pagar a partir do navegador) ----------
@@ -166,7 +166,7 @@ function acompanhar(pagamentoId, inicial) {
         const exp = d.expiraEmResultante && d.expiraEmResultante.toMillis ? d.expiraEmResultante.toMillis() : null;
         mostrarEstado(d.estado, d.mensagemSegura, exp);
     }, () => {
-        mostrarEstado("PENDING", "Não conseguimos actualizar o estado automaticamente. Usa “Verificar agora”.", null);
+        mostrarEstado("PENDING", "NÃ£o conseguimos actualizar o estado automaticamente. Usa â€œVerificar agoraâ€.", null);
     });
 }
 
@@ -185,20 +185,20 @@ function mostrarEstado(est, mensagem, expiraMs) {
         caixa.className = "estado sucesso";
         texto($("estado-titulo"), "Pagamento confirmado!");
         texto($("estado-texto"), expiraMs
-            ? `A tua subscrição está activa até ${formatarData(expiraMs)}.`
-            : "A tua subscrição está activa.");
+            ? `A tua subscriÃ§Ã£o estÃ¡ activa atÃ© ${formatarData(expiraMs)}.`
+            : "A tua subscriÃ§Ã£o estÃ¡ activa.");
         botoes({ sucesso: true });
         if (cancelarEscuta) { cancelarEscuta(); cancelarEscuta = null; }
     } else if (est === "FAILED" || est === "CANCELLED" || est === "REJEITADO") {
         caixa.className = "estado erro";
-        texto($("estado-titulo"), "O pagamento não foi concluído");
-        texto($("estado-texto"), mensagem || "Não foi cobrado nenhum valor. Podes tentar novamente.");
+        texto($("estado-titulo"), "O pagamento nÃ£o foi concluÃ­do");
+        texto($("estado-texto"), mensagem || "NÃ£o foi cobrado nenhum valor. Podes tentar novamente.");
         botoes({ novamente: true });
         if (cancelarEscuta) { cancelarEscuta(); cancelarEscuta = null; }
     } else if (est === "RECONCILIATION_REQUIRED") {
         caixa.className = "estado info";
         texto($("estado-titulo"), "Estamos a confirmar o teu pagamento");
-        texto($("estado-texto"), "Não repitas o pagamento. Podes sair desta página: o resultado aparece no teu histórico.");
+        texto($("estado-texto"), "NÃ£o repitas o pagamento. Podes sair desta pÃ¡gina: o resultado aparece no teu histÃ³rico.");
         botoes({ verificar: true });
     } else if (est === "REFUNDED") {
         caixa.className = "estado info";
@@ -207,9 +207,9 @@ function mostrarEstado(est, mensagem, expiraMs) {
         botoes({ novamente: true });
     } else {
         caixa.className = "estado info";
-        texto($("estado-titulo"), "Confirma no teu telemóvel");
+        texto($("estado-titulo"), "Confirma no teu telemÃ³vel");
         texto($("estado-texto"), mensagem
-            || `Vai aparecer um pedido do ${metodo} no teu telemóvel. Introduz o PIN para concluir. Esta página actualiza sozinha.`);
+            || `Vai aparecer um pedido do ${metodo} no teu telemÃ³vel. Introduz o PIN para concluir. Esta pÃ¡gina actualiza sozinha.`);
         botoes({ verificar: true });
     }
 }
@@ -222,7 +222,7 @@ $("btn-verificar").addEventListener("click", async () => {
     try {
         await chamar("verificarPagamento")({ pagamentoId: pagamentoActual });
     } catch (e) { /* o estado real chega pelo Firestore */ }
-    setTimeout(() => { bloqueioVerificar = false; btn.disabled = false; }, 15000);   // no máx. 1 consulta / 15 s
+    setTimeout(() => { bloqueioVerificar = false; btn.disabled = false; }, 15000);   // no mÃ¡x. 1 consulta / 15 s
 });
 
 $("btn-novamente").addEventListener("click", () => {
@@ -244,25 +244,30 @@ async function carregarPlanos() {
         planos = Array.isArray(r.data) ? r.data : [];
     } catch (e) {
         planos = [];
-        texto(aviso, "Não foi possível carregar os planos. Tenta novamente mais tarde.");
+        texto(aviso, "NÃ£o foi possÃ­vel carregar os planos. Tenta novamente mais tarde.");
         aviso.className = "aviso erro";
     }
 }
 
 async function iniciar() {
     if (!PAGAMENTOS_ACTIVOS) {
-        texto(aviso, "Os pagamentos ainda não estão disponíveis. Em breve poderás subscrever aqui.");
+        texto(aviso, "Os pagamentos ainda nÃ£o estÃ£o disponÃ­veis. Em breve poderÃ¡s subscrever aqui.");
         aviso.className = "aviso info";
     }
     await carregarPlanos();
     desenharPlanos();
 
-    if (!PAGAMENTOS_ACTIVOS) return;
+    if (!PAGAMENTOS_ACTIVOS) {
+        form.style.display = "block";
+        btnPagar.disabled = true;
+        texto(btnPagar, "Pagamentos em breve");
+        return;
+    }
 
     onAuthStateChanged(auth, (user) => {
         utilizador = user;
         if (!user) {
-            texto(aviso, "Para subscrever, inicia sessão ou cria a tua conta.");
+            texto(aviso, "Para subscrever, inicia sessÃ£o ou cria a tua conta.");
             aviso.className = "aviso info";
             aviso.appendChild(document.createTextNode(" "));
             const a = document.createElement("a");
@@ -279,3 +284,4 @@ async function iniciar() {
 }
 
 iniciar();
+

@@ -1,5 +1,7 @@
 'use strict';
 
+const { randomUUID } = require('node:crypto');
+
 // Lógica de negócio dos pagamentos e subscrições. Não depende do Firebase nem da rede:
 // recebe um "repo" (persistência) e um "pagar" (cliente da API), o que permite testar tudo.
 //
@@ -53,7 +55,7 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
             valorMzn: pg.valorMzn,
             metodo: pg.metodo,
             mensagem: pg.mensagemSegura || null,
-            podeTentarNovamente: ESTADOS_FINAIS.includes(pg.estado) && pg.estado !== 'PAID'
+            podeTentarNovamente: ['FAILED', 'CANCELLED'].includes(pg.estado) && pg.retryAllowed === true
         };
     }
 
@@ -100,6 +102,8 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
                 idempotencyKey: `ei-pay-${id}`,
                 estado: 'CRIADO',
                 pagarId: null,
+                pagarIds: [],
+                tentativasPagar: [{ numero: 1, id: null, idempotencyKey: `ei-pay-${id}`, estado: 'CRIADO', criadoEm: t0 }],
                 aConfirmar: false,
                 envioIncerto: false,
                 criadoEm: t0,
@@ -167,12 +171,27 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
 
         const estadoRemoto = ESTADOS_PAGAR.has(n.estado) ? n.estado : 'PENDING';
 
+        await repo.transaccao(async (tx) => {
+            const actual = await tx.obterPagamento(id);
+            if (!actual) return;
+            const tentativas = actual.tentativasPagar || [];
+            const indice = tentativas.findIndex(t => t.idempotencyKey === actual.idempotencyKey);
+            if (indice >= 0) {
+                tentativas[indice] = { ...tentativas[indice], id: n.id, estado: estadoRemoto, actualizadoEm: agora() };
+            }
+            tx.guardarPagamento(id, {
+                pagarId: n.id,
+                pagarIds: [...new Set([...(actual.pagarIds || []), n.id])],
+                tentativasPagar: tentativas,
+                estado: estadoRemoto === 'PAID' ? 'PENDING' : estadoRemoto,
+                envioIncerto: false,
+                aConfirmar: estadoRemoto === 'PAID'
+            });
+        });
+
         if (estadoRemoto === 'PAID') {
-            // Mesmo que a resposta inicial diga PAID, só activamos depois da consulta autoritativa.
-            await actualizar(id, { pagarId: n.id, estado: 'PENDING', envioIncerto: false, aConfirmar: true });
             try { await sincronizarPagamento(id); } catch (e) { log('warn', 'Confirmação adiada', { reference: pg.reference }); }
         } else {
-            await actualizar(id, { pagarId: n.id, envioIncerto: false });
             await registarEstadoRemoto(id, { ...n, estadoLocal: estadoRemoto });
         }
         return repo.obterPagamento(id);
@@ -207,9 +226,9 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
 
     // ---------- Consulta autoritativa + activação ----------
 
-    function encontrarDivergencia(pg, n) {
+    function encontrarDivergencia(pg, n, pagarIdEsperado = pg.pagarId) {
         if (n.reference !== undefined && n.reference !== pg.reference) return 'REFERENCIA';
-        if (pg.pagarId && n.id !== undefined && n.id !== pg.pagarId) return 'ID';
+        if (pagarIdEsperado && n.id !== undefined && n.id !== pagarIdEsperado) return 'ID';
         if (n.estado === 'PAID') {
             // Falha fechada: para activar, todos estes campos têm de existir e coincidir.
             if (n.id === undefined || n.reference === undefined) return 'CAMPOS_EM_FALTA';
@@ -218,7 +237,7 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
         return null;
     }
 
-    async function sincronizarPagamento(id) {
+    async function sincronizarPagamento(id, pagarIdEvento = null) {
         const pg = await repo.obterPagamento(id);
         if (!pg) return null;
 
@@ -227,12 +246,15 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
             return pg;
         }
 
-        const caminho = pg.pagarId
-            ? `/payments/${encodeURIComponent(pg.pagarId)}`
+        const idsConhecidos = [pg.pagarId, ...(pg.pagarIds || []), ...(pg.tentativasPagar || []).map(t => t.id)].filter(Boolean);
+        if (pagarIdEvento && !idsConhecidos.includes(pagarIdEvento)) return pg;
+        const idConsulta = pagarIdEvento || pg.pagarId;
+        const caminho = idConsulta
+            ? `/payments/${encodeURIComponent(idConsulta)}`
             : `/payments/by-reference/${encodeURIComponent(pg.reference)}`;
         const n = normalizarPagamento(await pagar.get(caminho));
 
-        const divergencia = encontrarDivergencia(pg, n);
+        const divergencia = encontrarDivergencia(pg, n, idConsulta || pg.pagarId);
         if (divergencia || !ESTADOS_PAGAR.has(n.estado)) {
             const motivo = divergencia || 'ESTADO_DESCONHECIDO';
             log('error', 'Divergência ao confirmar pagamento', { reference: pg.reference, motivo });
@@ -241,6 +263,16 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
         }
 
         if (n.estado === 'PAID') return activarSubscricao(id, n);
+
+        if (pagarIdEvento && pagarIdEvento !== pg.pagarId) {
+            await repo.transaccao(async (tx) => {
+                const actual = await tx.obterPagamento(id);
+                if (!actual) return;
+                const tentativas = (actual.tentativasPagar || []).map(t => t.id === pagarIdEvento ? { ...t, estado: n.estado, actualizadoEm: agora() } : t);
+                tx.guardarPagamento(id, { tentativasPagar: tentativas });
+            });
+            return repo.obterPagamento(id);
+        }
 
         await registarEstadoRemoto(id, { ...n, estadoLocal: n.estado });
         return repo.obterPagamento(id);
@@ -349,7 +381,7 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
 
         // 4) Confirmação autoritativa. Se falhar, responde-se 2xx na mesma: o reconciliador retoma.
         if (associado && relevante) {
-            try { await sincronizarPagamento(pagamentoId); }
+            try { await sincronizarPagamento(pagamentoId, interno.id || null); }
             catch (e) { log('warn', 'Confirmação adiada', { eventId, tipo, motivo: e && e.codigo }); }
         }
         return { resultado: 'ok' };
@@ -387,18 +419,101 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
     async function expirarSubscricoes({ limite = 200 } = {}) {
         const lista = await repo.listarSubscricoesActivasExpiradas(agora(), limite);
         let expiradas = 0;
+
         for (const { uid } of lista) {
-            await repo.transaccao(async (tx) => {
+            const expirou = await repo.transaccao(async (tx) => {
                 const sub = await tx.obterSubscricao(uid);
-                if (!sub || !sub.activa || sub.expiraEm > agora()) return;   // renovada entretanto
+
+                if (!sub || !sub.activa || sub.expiraEm > agora()) {
+                    return false;
+                }
+
                 tx.guardarSubscricao(uid, { activa: false });
                 tx.marcarUtilizadorPlano(uid, 'gratuito');
-                expiradas += 1;
+
+                return true;
             });
+
+            if (expirou) expiradas += 1;
         }
+
         return { expiradas };
     }
 
+    // ---------- Repetição de pagamentos ----------
+
+    async function repetirPagamento({ uid, pagamentoId }) {
+        const t0 = agora();
+
+        await repo.transaccao(async (tx) => {
+            const pg = await tx.obterPagamento(pagamentoId);
+            if (!pg || pg.uid !== uid) {
+                throw new ErroNegocio('PAGAMENTO_NAO_ENCONTRADO', 'Pagamento não encontrado.', 404);
+            }
+
+            if (!['FAILED', 'CANCELLED'].includes(pg.estado) || pg.retryAllowed !== true) {
+                throw new ErroNegocio('PAGAMENTO_NAO_REPETIVEL', 'Este pagamento não pode ser repetido.', 409);
+            }
+
+            const est = await tx.obterEstadoAluno(uid) || {
+                abertoId: null,
+                janelaInicioMs: 0,
+                tentativas: 0
+            };
+
+            if (est.abertoId && est.abertoId !== pagamentoId) {
+                const aberto = await tx.obterPagamento(est.abertoId);
+                if (aberto && ESTADOS_ABERTOS.includes(aberto.estado)) {
+                    throw new ErroNegocio('PAGAMENTO_EM_CURSO', 'Já existe um pagamento em curso.', 409);
+                }
+            }
+
+            let janelaInicioMs = est.janelaInicioMs || 0;
+            let tentativas = est.tentativas || 0;
+
+            if (!janelaInicioMs || t0 - janelaInicioMs > HORA_MS) {
+                janelaInicioMs = t0;
+                tentativas = 0;
+            }
+
+            if (tentativas >= LIMITES.tentativasPorHora) {
+                throw new ErroNegocio('DEMASIADAS_TENTATIVAS', 'Limite de tentativas atingido. Tente novamente mais tarde.', 429);
+            }
+
+            const idempotencyKey = `ei-pay-${pagamentoId}-${randomUUID()}`;
+            const historico = pg.tentativasPagar || [];
+
+            tx.guardarPagamento(pagamentoId, {
+                estado: 'CRIADO',
+                pagarId: null,
+                idempotencyKey,
+                tentativasPagar: [
+                    ...historico,
+                    {
+                        numero: historico.length + 1,
+                        id: null,
+                        idempotencyKey,
+                        estado: 'CRIADO',
+                        criadoEm: t0
+                    }
+                ],
+                retryAllowed: false,
+                aConfirmar: false,
+                envioIncerto: false,
+                ultimaConsultaMs: null,
+                actualizadoEm: t0
+            });
+
+            tx.guardarEstadoAluno(uid, {
+                abertoId: pagamentoId,
+                janelaInicioMs,
+                tentativas: tentativas + 1
+            });
+        });
+
+        await enviarParaPagar(pagamentoId);
+        return vistaPublica(await repo.obterPagamento(pagamentoId), pagamentoId);
+    }
     // ---------- Consultas do aluno ----------
 
     // "Verificar agora": só o dono, no máximo de 15 em 15 segundos por pagamento.
@@ -424,7 +539,7 @@ function criarServico({ repo, pagar, webhookSecret, agora = () => Date.now(), lo
     }
 
     return {
-        criarPagamento, enviarParaPagar, sincronizarPagamento, processarWebhook,
+        criarPagamento, repetirPagamento, enviarParaPagar, sincronizarPagamento, processarWebhook,
         reconciliar, expirarSubscricoes, verificarPagamento, listarPlanos
     };
 }

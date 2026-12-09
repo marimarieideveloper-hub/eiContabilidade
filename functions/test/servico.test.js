@@ -266,6 +266,86 @@ test('webhook.test e tipos que não são de pagamento não têm efeitos', async 
     assert.equal(ctx.repo.subscricoes.size, 0);
 });
 
+test('repetição após FAILED usa a mesma referência, nova chave e impede duplicação concorrente', async () => {
+    const ctx = montar();
+    const { pg, id } = await pagamentoCriado(ctx);
+
+    ctx.pagar.definirEstado('pay_1', 'FAILED');
+    await ctx.s.processarWebhook(webhook(ctx, {
+        tipo: 'payment.failed', reference: pg.reference, id: 'pay_1'
+    }));
+
+    const antes = await ctx.repo.obterPagamento(id);
+    assert.equal(antes.estado, 'FAILED');
+    assert.equal(antes.retryAllowed, true);
+
+    const resultados = await Promise.allSettled([
+        ctx.s.repetirPagamento({ uid: ALUNO, pagamentoId: id }),
+        ctx.s.repetirPagamento({ uid: ALUNO, pagamentoId: id })
+    ]);
+
+    assert.equal(resultados.filter(r => r.status === 'fulfilled').length, 1);
+    assert.equal(resultados.filter(r => r.status === 'rejected').length, 1);
+
+    const depois = await ctx.repo.obterPagamento(id);
+    const posts = ctx.pagar.chamadas.filter(c => c.metodo === 'POST');
+
+    assert.equal(posts.length, 2);
+    assert.equal(posts[0].corpo.reference, posts[1].corpo.reference);
+    assert.equal(posts[0].chave === posts[1].chave, false);
+    assert.deepEqual(depois.pagarIds, ['pay_1', 'pay_2']);
+    assert.equal(depois.pagarId, 'pay_2');
+    assert.equal(depois.estado, 'PENDING');
+    assert.equal(depois.retryAllowed, false);
+});
+test('webhook FAILED de tentativa antiga não altera a tentativa actual', async () => {
+    const ctx = montar();
+    const { pg, id } = await pagamentoCriado(ctx);
+
+    ctx.pagar.definirEstado('pay_1', 'FAILED');
+    await ctx.s.processarWebhook(webhook(ctx, {
+        tipo: 'payment.failed', reference: pg.reference, id: 'pay_1', eventId: 'evt-falha-inicial'
+    }));
+
+    await ctx.s.repetirPagamento({ uid: ALUNO, pagamentoId: id });
+
+    await ctx.s.processarWebhook(webhook(ctx, {
+        tipo: 'payment.failed', reference: pg.reference, id: 'pay_1', eventId: 'evt-falha-atrasado'
+    }));
+
+    const depois = await ctx.repo.obterPagamento(id);
+    assert.equal(depois.estado, 'PENDING');
+    assert.equal(depois.pagarId, 'pay_2');
+    assert.equal(depois.retryAllowed, false);
+    assert.equal(ctx.repo.estados.get(ALUNO).abertoId, id);
+});
+
+test('PAID de tentativa antiga é consultado e activa a subscrição uma só vez', async () => {
+    const ctx = montar();
+    const { pg, id } = await pagamentoCriado(ctx);
+
+    ctx.pagar.definirEstado('pay_1', 'FAILED');
+    await ctx.s.processarWebhook(webhook(ctx, {
+        tipo: 'payment.failed', reference: pg.reference, id: 'pay_1', eventId: 'evt-falha-antes-retry'
+    }));
+
+    await ctx.s.repetirPagamento({ uid: ALUNO, pagamentoId: id });
+
+    ctx.pagar.definirEstado('pay_1', 'PAID');
+    await ctx.s.processarWebhook(webhook(ctx, {
+        tipo: 'payment.succeeded', reference: pg.reference, id: 'pay_1', eventId: 'evt-pago-atrasado'
+    }));
+
+    assert.ok(ctx.pagar.chamadas.some(c => c.metodo === 'GET' && c.caminho.endsWith('/pay_1')));
+    assert.equal(ctx.repo.subscricoes.get(ALUNO).activa, true);
+    assert.equal(ctx.repo.subscricoes.get(ALUNO).expiraEm, T0 + 30 * DIA_MS);
+
+    const expira = ctx.repo.subscricoes.get(ALUNO).expiraEm;
+    await ctx.s.processarWebhook(webhook(ctx, {
+        tipo: 'payment.succeeded', reference: pg.reference, id: 'pay_1', eventId: 'evt-pago-atrasado-2'
+    }));
+    assert.equal(ctx.repo.subscricoes.get(ALUNO).expiraEm, expira);
+});
 test('webhook.failed: marca FAILED, liberta o aluno e não activa', async () => {
     const ctx = montar();
     const { pg, id } = await pagamentoCriado(ctx);
@@ -348,6 +428,44 @@ test('expiração: vencidas passam a gratuito; renovadas entretanto não', async
     assert.equal(ctx.repo.subscricoes.get(ALUNO).activa, false);
     assert.equal(ctx.repo.utilizadores.get(ALUNO).plano, 'gratuito');
     assert.deepEqual(await ctx.s.expirarSubscricoes(), { expiradas: 0 });   // não repete
+});
+
+test('expiracao: repeticao da transaccao nao duplica a contagem', async () => {
+    const ctx = montar();
+
+    ctx.repo.subscricoes.set(ALUNO, {
+        activa: true,
+        expiraEm: T0 - 1000
+    });
+    ctx.repo.utilizadores.set(ALUNO, { plano: 'pago' });
+
+    const transaccaoOriginal = ctx.repo.transaccao.bind(ctx.repo);
+    let execucoesCallback = 0;
+
+    ctx.repo.transaccao = async (fn) => {
+        const txDescartada = {
+            obterSubscricao: async (uid) =>
+                structuredClone(ctx.repo.subscricoes.get(uid) || null),
+            guardarSubscricao() {},
+            marcarUtilizadorPlano() {}
+        };
+
+        execucoesCallback += 1;
+        const resultadoDescartado = await fn(txDescartada);
+        assert.equal(resultadoDescartado, true);
+
+        return transaccaoOriginal(async (tx) => {
+            execucoesCallback += 1;
+            return fn(tx);
+        });
+    };
+
+    const resultado = await ctx.s.expirarSubscricoes();
+
+    assert.equal(execucoesCallback, 2);
+    assert.deepEqual(resultado, { expiradas: 1 });
+    assert.equal(ctx.repo.subscricoes.get(ALUNO).activa, false);
+    assert.equal(ctx.repo.utilizadores.get(ALUNO).plano, 'gratuito');
 });
 
 // ---------- Resposta perdida, repetição e reconciliação ----------

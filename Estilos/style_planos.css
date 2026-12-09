@@ -359,3 +359,771 @@
         padding: 18px;
     }
 }
+
+/* =========================================================
+   EIContabilidade — Nova página de planos
+   Estilos exclusivos: body.pagina-planos
+   Os estilos anteriores são preservados.
+   ========================================================= */
+
+body.pagina-planos {
+    background: #fff;
+    color: #202938;
+    font-family: 'Inter', sans-serif;
+}
+
+.pagina-planos .planos-pagina {
+    width: 100%;
+    overflow: hidden;
+}
+
+.pagina-planos .planos-intro,
+.pagina-planos .planos-seccao,
+.pagina-planos .planos-cta-final {
+    width: min(1120px, calc(100% - 40px));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.pagina-planos .planos-intro {
+    padding: 88px 20px 66px;
+    text-align: center;
+}
+
+.pagina-planos .planos-etiqueta {
+    display: inline-block;
+    color: #1D52F2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 17px;
+}
+
+.pagina-planos .planos-intro h1 {
+    max-width: 780px;
+    margin: 0 auto 20px;
+    color: #17233b;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+}
+
+.pagina-planos .planos-intro > p {
+    max-width: 660px;
+    margin: 0 auto;
+    color: #657187;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.pagina-planos .planos-intro-nota {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 25px;
+    color: #28734d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagina-planos .planos-intro-nota i {
+    color: #24a36a;
+}
+
+.pagina-planos .planos-seccao {
+    padding-top: 45px;
+    padding-bottom: 65px;
+}
+
+.pagina-planos .planos-seccao-cabecalho {
+    max-width: 680px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.pagina-planos .planos-seccao-cabecalho h2 {
+    margin: 0 0 13px;
+    color: #17233b;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(25px, 3.5vw, 34px);
+    line-height: 1.3;
+}
+
+.pagina-planos .planos-seccao-cabecalho p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* Cartões dos planos */
+
+.pagina-planos .planos-grelha-principal {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+    align-items: stretch;
+    gap: 25px;
+}
+
+.pagina-planos .plano-cartao {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 29px;
+    border: 1px solid #e3e9f2;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(25, 49, 92, 0.055);
+}
+
+.pagina-planos .plano-cartao-topo {
+    padding-bottom: 23px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.pagina-planos .plano-tipo {
+    color: #7b879b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.pagina-planos .plano-cartao h3 {
+    margin: 13px 0 5px;
+    color: #1c2b45;
+    font-family: 'Poppins', sans-serif;
+    font-size: 25px;
+}
+
+.pagina-planos .plano-cartao-topo > p {
+    margin: 0;
+    color: #7b879b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pagina-planos .plano-valor {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 23px;
+}
+
+.pagina-planos .plano-moeda {
+    color: #63718a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-planos .plano-valor strong {
+    color: #17233b;
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+}
+
+.pagina-planos .plano-periodo {
+    display: block;
+    margin-top: 8px;
+    color: #8792a4;
+    font-size: 12px;
+}
+
+.pagina-planos .plano-cartao-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.pagina-planos .plano-lista-titulo {
+    margin: 23px 0 15px;
+    color: #293750;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-planos .plano-recursos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-planos .plano-recursos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #5c687c;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.pagina-planos .plano-recursos li i {
+    flex: 0 0 15px;
+    margin-top: 3px;
+    color: #1d72d8;
+    font-size: 11px;
+}
+
+.pagina-planos .plano-botao {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    cursor: pointer;
+}
+
+.pagina-planos .plano-botao:hover {
+    transform: translateY(-2px);
+}
+
+.pagina-planos .plano-botao-free {
+    width: 100%;
+    margin-top: auto;
+    color: #1D52F2;
+    border-color: #cddaff;
+    background: #f5f8ff;
+}
+
+.pagina-planos .plano-botao-free:hover {
+    border-color: #1D52F2;
+    background: #edf2ff;
+}
+
+/* Área Premium e cartões gerados pelo JavaScript */
+
+.pagina-planos .planos-premium-area {
+    min-width: 0;
+    padding: 27px;
+    border: 1px solid #dce5fa;
+    border-radius: 15px;
+    background: #f8faff;
+}
+
+.pagina-planos .planos-premium-cabecalho {
+    margin-bottom: 22px;
+}
+
+.pagina-planos .planos-tipo-premium {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #1D52F2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pagina-planos .planos-premium-cabecalho h3 {
+    margin: 12px 0 6px;
+    color: #1c2b45;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+}
+
+.pagina-planos .planos-premium-cabecalho p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pagina-planos .planos-premium-area .planos-grelha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.pagina-planos .planos-premium-area .plano {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 205px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19px 16px;
+    border: 1px solid #dce4f2;
+    border-radius: 11px;
+    background: #fff;
+    color: #25334c;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(25, 49, 92, 0.035);
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.pagina-planos .planos-premium-area .plano:hover {
+    border-color: #8da9ff;
+    box-shadow: 0 8px 20px rgba(29, 82, 242, 0.09);
+    transform: translateY(-2px);
+}
+
+.pagina-planos .planos-premium-area .plano:focus-visible {
+    outline: 3px solid rgba(29, 82, 242, 0.2);
+    outline-offset: 2px;
+}
+
+.pagina-planos .planos-premium-area .plano:disabled {
+    cursor: not-allowed;
+    opacity: .8;
+}
+
+.pagina-planos .planos-premium-area .plano-nome {
+    color: #263650;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-planos .planos-premium-area .plano-preco {
+    margin-top: 17px;
+    color: #1D52F2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.pagina-planos .planos-premium-area .plano-duracao {
+    margin-top: 4px;
+    color: #8490a3;
+    font-size: 11px;
+}
+
+.pagina-planos .planos-premium-area .plano::after {
+    content: "Escolher plano";
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+    color: #1D52F2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pagina-planos .planos-premium-area .plano:disabled::after {
+    content: "Disponível em breve";
+    color: #7b879b;
+}
+
+/* Mensagens e pagamento */
+
+.pagina-planos #aviso:not(:empty) {
+    margin: 22px auto;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pagina-planos #form-pagamento {
+    max-width: 560px;
+    margin: 35px auto;
+    padding: 27px;
+    border: 1px solid #e2e8f2;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(25, 49, 92, 0.06);
+}
+
+.pagina-planos .pagamento-cabecalho h3 {
+    margin: 0 0 7px;
+    color: #1c2b45;
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+}
+
+.pagina-planos .pagamento-cabecalho p {
+    margin: 0 0 22px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pagina-planos #form-pagamento .btn-principal {
+    width: 100%;
+    min-height: 45px;
+    border-radius: 8px;
+    background: #1D52F2;
+    font-weight: 700;
+}
+
+.pagina-planos #form-pagamento .btn-principal:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+/* Comparação */
+
+.pagina-planos .comparacao-seccao {
+    padding-top: 65px;
+}
+
+.pagina-planos .comparacao-tabela {
+    overflow: hidden;
+    border: 1px solid #e4e9f1;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.pagina-planos .comparacao-cabecalho,
+.pagina-planos .comparacao-linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(100px, .65fr) minmax(100px, .65fr);
+    align-items: center;
+    gap: 12px;
+    padding: 15px 21px;
+}
+
+.pagina-planos .comparacao-cabecalho {
+    background: #f4f7fc;
+    color: #263650;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-planos .comparacao-cabecalho span:not(:first-child),
+.pagina-planos .comparacao-linha span:not(:first-child) {
+    text-align: center;
+}
+
+.pagina-planos .comparacao-linha {
+    min-height: 52px;
+    border-top: 1px solid #edf0f5;
+    color: #56647a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pagina-planos .recurso-sim {
+    color: #16845b;
+    font-size: 14px;
+}
+
+.pagina-planos .recurso-nao {
+    color: #aab3c1;
+    font-size: 14px;
+}
+
+.pagina-planos .mobile-estado {
+    display: none;
+}
+
+/* Benefícios */
+
+.pagina-planos .beneficios-seccao {
+    padding-top: 65px;
+}
+
+.pagina-planos .beneficios-grelha {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pagina-planos .beneficio-item {
+    padding: 24px 21px;
+    border: 1px solid #e8edf5;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.pagina-planos .beneficio-icone {
+    display: inline-flex;
+    width: 39px;
+    height: 39px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #eef3ff;
+    color: #1D52F2;
+    font-size: 15px;
+}
+
+.pagina-planos .beneficio-item h3 {
+    margin: 17px 0 8px;
+    color: #263650;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.pagina-planos .beneficio-item p {
+    margin: 0;
+    color: #748197;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+/* Perguntas frequentes */
+
+.pagina-planos .faq-seccao {
+    max-width: 850px;
+    padding-top: 65px;
+}
+
+.pagina-planos .faq-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pagina-planos .faq-item {
+    padding: 0 20px;
+    border: 1px solid #e5eaf2;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.pagina-planos .faq-item summary {
+    position: relative;
+    padding: 18px 28px 18px 0;
+    color: #293750;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+}
+
+.pagina-planos .faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.pagina-planos .faq-item summary::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    color: #1D52F2;
+    font-size: 21px;
+    font-weight: 400;
+    transform: translateY(-50%);
+}
+
+.pagina-planos .faq-item[open] summary::after {
+    content: "−";
+}
+
+.pagina-planos .faq-item p {
+    margin: 0;
+    padding: 0 0 18px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Chamada final */
+
+.pagina-planos .planos-cta-final {
+    margin-top: 30px;
+    margin-bottom: 75px;
+    padding: 55px 30px;
+    border-radius: 15px;
+    background: #173fbd;
+    text-align: center;
+}
+
+.pagina-planos .planos-cta-final .planos-etiqueta {
+    color: #cbd8ff;
+}
+
+.pagina-planos .planos-cta-final h2 {
+    max-width: 690px;
+    margin: 0 auto 14px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(24px, 3.5vw, 34px);
+    line-height: 1.35;
+}
+
+.pagina-planos .planos-cta-final > p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #dce5ff;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.pagina-planos .planos-cta-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.pagina-planos .plano-botao-claro {
+    background: #fff;
+    color: #1D52F2;
+}
+
+.pagina-planos .plano-botao-claro:hover {
+    background: #edf2ff;
+}
+
+.pagina-planos .plano-botao-contorno {
+    border-color: rgba(255, 255, 255, .65);
+    color: #fff;
+    background: transparent;
+}
+
+.pagina-planos .plano-botao-contorno:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+/* Responsividade */
+
+@media (max-width: 850px) {
+    .pagina-planos .planos-grelha-principal {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-planos .plano-cartao {
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .pagina-planos .planos-premium-area {
+        width: 100%;
+    }
+
+    .pagina-planos .beneficios-grelha {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .pagina-planos .planos-intro,
+    .pagina-planos .planos-seccao,
+    .pagina-planos .planos-cta-final {
+        width: calc(100% - 30px);
+    }
+
+    .pagina-planos .planos-intro {
+        padding: 60px 5px 43px;
+    }
+
+    .pagina-planos .planos-intro h1 {
+        font-size: 33px;
+        letter-spacing: -1px;
+    }
+
+    .pagina-planos .planos-intro > p {
+        font-size: 14px;
+    }
+
+    .pagina-planos .planos-seccao {
+        padding-top: 35px;
+        padding-bottom: 45px;
+    }
+
+    .pagina-planos .planos-seccao-cabecalho {
+        margin-bottom: 27px;
+    }
+
+    .pagina-planos .planos-seccao-cabecalho h2 {
+        font-size: 25px;
+    }
+
+    .pagina-planos .planos-seccao-cabecalho p {
+        font-size: 13px;
+    }
+
+    .pagina-planos .plano-cartao {
+        padding: 23px 19px;
+    }
+
+    .pagina-planos .planos-premium-area {
+        padding: 19px 14px;
+    }
+
+    .pagina-planos .planos-premium-area .planos-grelha {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-planos .planos-premium-area .plano {
+        min-height: 175px;
+    }
+
+    .pagina-planos #form-pagamento {
+        margin: 25px 0;
+        padding: 21px 17px;
+    }
+
+    .pagina-planos .comparacao-cabecalho {
+        display: none;
+    }
+
+    .pagina-planos .comparacao-linha {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .pagina-planos .comparacao-linha > span:first-child {
+        grid-column: 1 / -1;
+        color: #293750;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .pagina-planos .comparacao-linha > span:not(:first-child) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 8px 5px;
+        border-radius: 6px;
+        background: #f5f7fb;
+        font-size: 12px;
+    }
+
+    .pagina-planos .mobile-estado {
+        display: inline;
+        color: #647188;
+        font-size: 10px;
+    }
+
+    .pagina-planos .beneficios-grelha {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .pagina-planos .beneficio-item {
+        padding: 19px;
+    }
+
+    .pagina-planos .planos-cta-final {
+        margin-top: 10px;
+        margin-bottom: 45px;
+        padding: 39px 19px;
+    }
+
+    .pagina-planos .planos-cta-botoes {
+        flex-direction: column;
+    }
+
+    .pagina-planos .planos-cta-botoes .plano-botao {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-planos .plano-botao,
+    .pagina-planos .planos-premium-area .plano {
+        transition: none;
+    }
+}

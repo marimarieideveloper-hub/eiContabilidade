@@ -43,12 +43,16 @@ function formatarData(ms) {
 
 function desenharPlanos() {
     listaPlanos.textContent = "";
+
+    const mensal = planos.find((p) => p.id === "mensal");
+    const semestral = planos.find((p) => p.id === "semestral");
+
     for (const p of planos) {
         const cartao = document.createElement("button");
         cartao.type = "button";
         cartao.className = "plano" + (planoEscolhido === p.id ? " escolhido" : "");
         cartao.dataset.id = p.id;
-        cartao.disabled = !PAGAMENTOS_ACTIVOS;
+        cartao.disabled = false;
 
         const nome = document.createElement("span");
         nome.className = "plano-nome";
@@ -56,13 +60,69 @@ function desenharPlanos() {
 
         const preco = document.createElement("span");
         preco.className = "plano-preco";
-        preco.textContent = p.valorMzn + " MT";
+        preco.textContent = p.valorMzn.toLocaleString("pt-MZ") + " MT";
 
         const dur = document.createElement("span");
         dur.className = "plano-duracao";
-        dur.textContent = p.dias + " dias de acesso";
+        dur.textContent = p.id === "semestral" ? "6 meses de acesso" : "30 dias de acesso";
 
         cartao.append(nome, preco, dur);
+
+        if (p.id === "semestral" && mensal && semestral) {
+            const equivalente = document.createElement("span");
+            equivalente.className = "plano-equivalente";
+            equivalente.textContent = (p.valorMzn / 6).toFixed(2).replace(".", ",") + " MT por mês";
+
+            const economia = mensal.valorMzn * 6 - p.valorMzn;
+            const poupanca = document.createElement("span");
+            poupanca.className = "plano-poupanca";
+            poupanca.textContent = economia > 0
+                ? `Poupa ${economia} MT (cerca de ${Math.round(economia / (mensal.valorMzn * 6) * 100)}%)`
+                : "Pagamento único por 6 meses";
+
+            const destaque = document.createElement("span");
+            destaque.className = "plano-destaque";
+            destaque.textContent = "Mais económico";
+
+            cartao.append(destaque, equivalente, poupanca);
+        }
+
+        if (p.id === "mensal" || p.id === "semestral") {
+            const subtitulo = document.createElement("span");
+            subtitulo.className = "plano-descricao";
+            subtitulo.textContent = "Para aprofundar os teus estudos de Contabilidade.";
+            cartao.appendChild(subtitulo);
+
+            const beneficios = [
+                "Resoluções completas de todos os exercícios Premium.",
+                "Livro Razão, Balancete e Balanço completos.",
+                "Explicações detalhadas dos procedimentos.",
+                "Exercícios de preparação para testes.",
+                "Resoluções e explicações dos testes.",
+                "Fichas teóricas exclusivas.",
+                "Novos conteúdos enquanto a subscrição estiver activa."
+            ];
+
+            const lista = document.createElement("span");
+            lista.className = "plano-beneficios";
+
+            for (const beneficio of beneficios) {
+                const item = document.createElement("span");
+                item.className = "plano-beneficio";
+                item.textContent = "✓ " + beneficio;
+                lista.appendChild(item);
+            }
+
+            cartao.appendChild(lista);
+        }
+
+        const accao = document.createElement("span");
+        accao.className = "plano-acao";
+        accao.textContent = p.id === "mensal"
+            ? "Escolher plano mensal"
+            : "Escolher plano semestral";
+        cartao.appendChild(accao);
+
         cartao.addEventListener("click", () => escolherPlano(p.id));
         listaPlanos.appendChild(cartao);
     }
@@ -72,6 +132,15 @@ function escolherPlano(id) {
     planoEscolhido = id;
     desenharPlanos();
     actualizarBotao();
+    if (!PAGAMENTOS_ACTIVOS) {
+        form.style.display = "none";
+        texto(aviso, `O plano ${planos.find((p) => p.id === id)?.nome || ""} foi seleccionado. Os pagamentos ainda não estão disponíveis. Em breve poderás subscrever aqui.`);
+        aviso.className = "aviso info";
+        return;
+    }
+
+    aviso.textContent = "";
+    aviso.className = "aviso";
     form.style.display = utilizador ? "block" : "none";
 }
 
@@ -258,7 +327,7 @@ async function iniciar() {
     desenharPlanos();
 
     if (!PAGAMENTOS_ACTIVOS) {
-        form.style.display = "block";
+        form.style.display = "none";
         btnPagar.disabled = true;
         texto(btnPagar, "Pagamentos em breve");
         return;
@@ -284,4 +353,6 @@ async function iniciar() {
 }
 
 iniciar();
+
+
 

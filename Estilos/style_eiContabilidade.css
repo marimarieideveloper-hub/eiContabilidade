@@ -798,3 +798,32 @@ img {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* =====================================================
+   TABLETS (701px a 960px): mostra a imagem do PC inteira
+   (sem cortar as personagens dos lados). O que sobra em
+   cima é preenchido com o azul do topo da própria imagem.
+===================================================== */
+
+@media (min-width: 701px) and (max-width: 960px) {
+
+    .hero-inicio {
+        background-color: #1C5CFC;
+        background-size: 100% auto;
+        background-position: center bottom;
+        min-height: 340px;
+        padding-top: 24px;
+    }
+
+    /* Texto mais estreito para não tocar nas personagens */
+    .hero-inicio h1 {
+        font-size: 2rem;
+        max-width: 62%;
+        margin-bottom: 10px;
+    }
+
+    .hero-inicio p {
+        font-size: 1rem;
+        max-width: 62%;
+    }
+}

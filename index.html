@@ -171,7 +171,7 @@
     <section class="feedback">
         <h2> Ajude-nos a melhorar </h2>
 
-        <form action="#" method="post">
+        <form id="form-feedback" method="post">
                     
             <!-- Tipo de feedback -->
             <fieldset>
@@ -182,21 +182,21 @@
                     <input type="radio"
                            name="tipo-feedback"
                            value="problema"
-                           required >
+                           required>
                 🐞Reportar problema
                </label>
 
                <label>
                     <input type="radio"
                            name="tipo-feedback"
-                           value="💡Sugerir">
+                           value="sugestao">
                 💡Sugerir melhorias
                </label>
                  
                <label>
                     <input type="radio"
                            name="tipo-feedback"
-                           value="💬Outro">
+                           value="outro">
                            
                 💬Outro feedback
                </label>
@@ -210,12 +210,13 @@
                 </label>
 
                 <textarea 
-                    id="mensagemid"
+                    id="mensagem"
                     name="mensagem"
                     rows="6"
+                    minlength="5"
+                    maxlength="2000"
                     placeholder="Escreva aqui o seu feedback"
-                    required>
-                </textarea>
+                    required></textarea>
 
             </div>
 
@@ -230,15 +231,26 @@
                 type="email"
                 id="email"
                 name="email"
+                maxlength="120"
+                autocomplete="email"
                 placeholder="exemplo@email.com"
             >
 
         </div>
             
+        <!-- Campo-armadilha contra robôs (invisível para pessoas) -->
+        <div class="feedback-armadilha" aria-hidden="true">
+            <label>Não preencha este campo
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+        </div>
+
         <!-- Enviar -->
-            <button type="submit">
+            <button type="submit" id="btn-feedback">
                 Enviar feedback
             </button>
+
+            <p id="feedback-estado" role="status" aria-live="polite"></p>
 
         </form>
         
@@ -253,5 +265,6 @@
     </footer>
 
     <script type="module" src="menu.js"></script>
+    <script type="module" src="feedback.js"></script>
 
 </body>

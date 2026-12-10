@@ -774,3 +774,27 @@ img {
         line-height: 1.45;
     }
 }
+
+/* Campo-armadilha anti-robô: fora do ecrã, não usar display:none */
+.feedback-armadilha {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Mensagem de estado do envio */
+#feedback-estado {
+    margin: 15px 0 0;
+    min-height: 1.4em;
+    font-weight: 600;
+}
+
+#feedback-estado.ok { color: #1a7f37; }
+#feedback-estado.erro { color: #c62828; }
+
+.feedback button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

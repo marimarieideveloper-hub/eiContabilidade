@@ -7,9 +7,8 @@
 
 /* APRESENTAÇÃO DA DISCIPLINA */
 
-.hero-disUiplina {
-    padding: 60px 20px;
-}
+/* O tamanho e o espaçamento do cabeçalho vêm de .hero-inicio (style_eiContabilidade.css),
+   para as figuras nunca serem cortadas. Não definir padding aqui. */
 
 /* CAIXA DO EXERCÍCIO */
 
@@ -138,10 +137,6 @@
 }
 
 @media (max-width: 700px) {
-
-    .hero-disciplina {
-        padding: 35px 18px;
-    }
 
     .exercicio {
         padding: 25px 15px;

@@ -506,3 +506,394 @@ body.explicacao-aberta {
         padding: 12px 18px;
     }
 }
+
+
+/* =========================================================
+   RESOLUÇÃO COMPLETA DOS EXERCÍCIOS (lancamentosN.html)
+   Enunciado → Diário Geral → Razão → Balancete → Balanço
+   ========================================================= */
+
+/* ÍNDICE DE NAVEGAÇÃO */
+
+.indice-resolucao {
+    display: block;
+    background-color: var(--cinza-claro);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 15px 0 10px;
+}
+
+.indice-resolucao .indice-titulo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-claro);
+    margin-bottom: 10px;
+}
+
+.indice-resolucao ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.indice-resolucao a {
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 7px;
+    background-color: var(--branco);
+    border: 1px solid var(--cinzeto-medio);
+    border-radius: 999px;
+    color: var(--azul-escuro);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.indice-resolucao a span {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    font-size: 0.8rem;
+}
+
+.indice-resolucao a:hover,
+.indice-resolucao a:focus-visible {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    border-color: var(--azul-escuro);
+}
+
+.indice-resolucao a:hover span,
+.indice-resolucao a:focus-visible span {
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+}
+
+/* ETAPAS */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.etapa {
+    scroll-margin-top: 16px;
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 2px solid var(--cinzeto-claro);
+}
+
+.etapa.etapa-primeira {
+    margin-top: 25px;
+}
+
+.etapa-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.etapa-numero {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    font-weight: 700;
+}
+
+.etapa-cabecalho h3 {
+    color: var(--preto);
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.voltar-indice {
+    margin-left: auto;
+    color: var(--texto-claro);
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.voltar-indice:hover {
+    color: var(--azul-escuro);
+}
+
+.etapa-subtitulo {
+    color: var(--texto-claro);
+    margin: 0 0 18px 46px;
+}
+
+.etapa-ajuda {
+    color: var(--texto-claro);
+    font-size: 0.9rem;
+    margin: -8px 0 15px 46px;
+}
+
+.etapa-ajuda i {
+    color: var(--azul-escuro);
+}
+
+/* RAZÃO ESQUEMÁTICO (CONTAS EM T) */
+
+.razao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+.conta-t table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.92rem;
+    color: var(--texto);
+}
+
+.conta-t thead th {
+    padding: 8px 4px;
+    border-bottom: 2px solid var(--preto-suave);
+    font-weight: 400;
+}
+
+.conta-t .cab-t {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.conta-t .cab-t .lado {
+    flex: 0 0 auto;
+    color: var(--azul-escuro);
+    font-weight: 700;
+}
+
+.conta-t .nome-conta {
+    flex: 1 1 auto;
+    text-align: center;
+    color: var(--preto);
+}
+
+.conta-t td {
+    padding: 5px 8px;
+    vertical-align: top;
+}
+
+.conta-t td:first-child {
+    border-right: 2px solid var(--preto-suave);
+}
+
+.conta-t td .ref {
+    color: var(--azul-escuro);
+    font-weight: 600;
+    font-size: 0.82rem;
+    margin-right: 6px;
+}
+
+.conta-t td .val {
+    float: right;
+}
+
+.conta-t td.saldo .ref {
+    color: var(--texto-claro);
+    font-style: italic;
+}
+
+.conta-t td.saldo .val {
+    font-weight: 700;
+}
+
+.conta-t tfoot td {
+    border-top: 1px solid var(--preto-suave);
+    border-bottom: 3px double var(--preto-suave);
+    font-weight: 700;
+    color: var(--preto);
+}
+
+.legenda-razao {
+    color: var(--texto-claro);
+    font-size: 0.88rem;
+    margin-top: 18px;
+}
+
+/* BALANCETE E BALANÇO */
+
+.tabela-rolagem {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-contabil {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    color: var(--texto);
+    font-variant-numeric: tabular-nums;
+}
+
+.tabela-contabil th,
+.tabela-contabil td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--cinzeto-medio);
+    text-align: left;
+}
+
+.tabela-contabil thead th {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.tabela-contabil .num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabela-contabil thead th.grupo {
+    text-align: center;
+}
+
+.tabela-contabil tbody tr:hover {
+    background-color: #F5F8FF;
+}
+
+.tabela-contabil tfoot th,
+.tabela-contabil tfoot td {
+    font-weight: 700;
+    color: var(--preto);
+    border-top: 2px solid var(--preto-suave);
+    border-bottom: 3px double var(--preto-suave);
+}
+
+.balancete {
+    min-width: 720px;
+}
+
+.balancete .codigo {
+    font-weight: 600;
+    color: var(--azul-escuro);
+    white-space: nowrap;
+}
+
+.balanco {
+    min-width: 560px;
+}
+
+.balanco .notas {
+    width: 70px;
+    text-align: center;
+}
+
+.balanco thead th:first-child {
+    width: 55%;
+}
+
+.balanco .linha-massa th {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    font-weight: 600;
+}
+
+.balanco .linha-grupo td {
+    font-weight: 700;
+    color: var(--preto);
+    background-color: var(--cinza-claro);
+}
+
+.balanco .linha-item td:first-child {
+    padding-left: 28px;
+}
+
+.balanco .linha-item td.num:nth-child(3) {
+    font-weight: 600;
+}
+
+.balanco .linha-total td {
+    font-weight: 700;
+    color: var(--preto);
+    border-top: 1px solid var(--preto-suave);
+}
+
+.notas-resolucao {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-left: 4px solid var(--azul-escuro);
+    background-color: var(--cinza-claro);
+    border-radius: 0 10px 10px 0;
+}
+
+.notas-resolucao p {
+    color: var(--texto);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.notas-resolucao p + p {
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .etapa {
+        margin-top: 35px;
+        padding-top: 24px;
+    }
+
+    .etapa-subtitulo,
+    .etapa-ajuda {
+        margin-left: 0;
+    }
+
+    .voltar-indice {
+        font-size: 0.8rem;
+    }
+
+    .razao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .indice-resolucao a {
+        font-size: 0.85rem;
+    }
+
+    .balancete + .dica-scroll,
+    .etapa .dica-scroll {
+        margin: 0 0 10px;
+    }
+
+    .balanco {
+        min-width: 0;
+        font-size: 0.82rem;
+    }
+
+    .balanco th,
+    .balanco td {
+        padding: 7px 6px;
+    }
+
+    .balanco .linha-item td:first-child {
+        padding-left: 14px;
+    }
+
+    .balanco .notas {
+        width: 40px;
+    }
+
+    .balanco thead th:first-child {
+        width: auto;
+    }
+}

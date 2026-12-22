@@ -39,6 +39,7 @@ painel.innerHTML = `
     <div class="menu-lateral-links" role="navigation">
         <a href="${url("index.html")}"><i class="fa-solid fa-house"></i> Início</a>
         <a href="#" data-pesquisa><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</a>
+        <a href="${url("planos.html")}"><i class="fa-solid fa-crown"></i> Planos</a>
         <a href="${url("Cadastro/login.html")}" data-conta><i class="fa-solid fa-user"></i> <span>Entrar</span></a>
         <a href="${url("sobre_EI.html")}"><i class="fa-solid fa-circle-info"></i> Sobre</a>
     </div>

@@ -111,3 +111,16 @@
         overflow: hidden;
     }
 }
+
+/* Botão "Planos" no cabeçalho (PC). No telemóvel aparece só no menu dos três pontinhos. */
+
+header nav a.nav-planos {
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    padding: 7px 16px;
+}
+
+header nav a.nav-planos:hover {
+    background-color: rgba(255, 255, 255, 0.32);
+}

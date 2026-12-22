@@ -1,39 +1,79 @@
-rules_version = '2';
+﻿rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Cada utilizador só lê e altera o seu próprio documento.
-    // O campo "plano" só pode ser alterado por ti no painel do Firebase
-    // (ou, mais tarde, pelo servidor de pagamentos), nunca pelo utilizador.
+    function perfilAcademicoValido(a) {
+      return a is map
+        && a.keys().hasOnly(['instituicao', 'ano', 'regime', 'situacao'])
+        && a.keys().hasAll(['instituicao', 'ano', 'regime', 'situacao'])
+        && a.instituicao is string
+        && a.instituicao.size() >= 1
+        && a.instituicao.size() <= 120
+        && a.ano in ['1.º', '2.º', '3.º', '4.º']
+        && a.regime in ['Laboral', 'Pós-laboral']
+        && a.situacao in ['Estudante', 'Profissional', 'Outro'];
+    }
+
     match /utilizadores/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.auth != null
+                  && request.auth.uid == uid;
 
       allow create: if request.auth != null
                     && request.auth.uid == uid
-                    && request.resource.data.plano == 'gratuito';
+                    && request.resource.data.keys().hasOnly([
+                      'nome', 'email', 'telefone', 'plano',
+                      'perfilCompleto', 'criadoEm'
+                    ])
+                    && request.resource.data.keys().hasAll([
+                      'nome', 'email', 'telefone', 'plano',
+                      'perfilCompleto', 'criadoEm'
+                    ])
+                    && request.resource.data.nome is string
+                    && request.resource.data.nome.size() <= 100
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() <= 254
+                    && request.resource.data.telefone is string
+                    && request.resource.data.telefone.size() <= 30
+                    && request.resource.data.plano == 'gratuito'
+                    && request.resource.data.perfilCompleto == false
+                    && request.resource.data.criadoEm == request.time;
 
       allow update: if request.auth != null
                     && request.auth.uid == uid
-                    && request.resource.data.plano == resource.data.plano;
+                    && request.resource.data.keys().hasAll([
+                      'nome', 'email', 'telefone', 'plano',
+                      'perfilCompleto', 'criadoEm'
+                    ])
+                    && request.resource.data.diff(resource.data)
+                       .affectedKeys().hasOnly([
+                         'nome', 'telefone', 'academico', 'perfilCompleto'
+                       ])
+                    && request.resource.data.nome is string
+                    && request.resource.data.nome.size() <= 100
+                    && request.resource.data.telefone is string
+                    && request.resource.data.telefone.size() <= 30
+                    && request.resource.data.perfilCompleto is bool
+                    && (
+                      !('academico' in request.resource.data)
+                      || perfilAcademicoValido(request.resource.data.academico)
+                    );
 
       allow delete: if false;
     }
 
-    // ---------- Pagamentos e subscrições (Pagar API) ----------
-    // Escritos APENAS pelo backend (Admin SDK ignora estas regras). O aluno só lê o que é seu.
-
     match /pagamentos/{id} {
-      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null
+                  && resource.data.uid == request.auth.uid;
       allow write: if false;
     }
 
     match /subscricoes/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.auth != null
+                  && request.auth.uid == uid;
       allow write: if false;
     }
 
-    // Uso interno do backend: ninguém no site lê nem escreve.
     match /eventosWebhook/{id} {
       allow read, write: if false;
     }
@@ -42,22 +82,36 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // ---------- Feedback do site ("Ajude-nos a melhorar") ----------
-    // Qualquer visitante pode ENVIAR uma mensagem (com campos e tamanhos fixos).
-    // Ninguém lê, altera ou apaga pelo site: tu geres tudo no painel do Firebase.
     match /feedback/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['tipo', 'mensagem', 'email', 'uid', 'estado', 'criadoEm'])
-                    && request.resource.data.keys().hasAll(['tipo', 'mensagem', 'estado', 'criadoEm'])
-                    && request.resource.data.tipo in ['problema', 'sugestao', 'outro']
+      allow create: if request.resource.data.keys().hasOnly([
+                      'tipo', 'mensagem', 'email', 'uid', 'estado', 'criadoEm'
+                    ])
+                    && request.resource.data.keys().hasAll([
+                      'tipo', 'mensagem', 'estado', 'criadoEm'
+                    ])
+                    && request.resource.data.tipo in [
+                      'problema', 'sugestao', 'outro'
+                    ]
                     && request.resource.data.mensagem is string
                     && request.resource.data.mensagem.size() >= 5
                     && request.resource.data.mensagem.size() <= 2000
-                    && (!('email' in request.resource.data)
-                        || (request.resource.data.email is string && request.resource.data.email.size() <= 120))
-                    && (!('uid' in request.resource.data)
-                        || (request.auth != null && request.resource.data.uid == request.auth.uid))
+                    && (
+                      !('email' in request.resource.data)
+                      || (
+                        request.resource.data.email is string
+                        && request.resource.data.email.size() <= 120
+                      )
+                    )
+                    && (
+                      !('uid' in request.resource.data)
+                      || (
+                        request.auth != null
+                        && request.resource.data.uid == request.auth.uid
+                      )
+                    )
                     && request.resource.data.estado == 'nova'
                     && request.resource.data.criadoEm == request.time;
+
       allow read, update, delete: if false;
     }
   }

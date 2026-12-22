@@ -63,78 +63,72 @@
         <!-- Introdução -->
         <section class="planos-intro">
             <span class="planos-etiqueta">PLANOS DE ACESSO</span>
-
-            <h1>Escolhe como queres aprender Contabilidade.</h1>
-
-            <p>
-                Começa gratuitamente e, se quiseres aprofundar os teus estudos,
-                descobre os recursos adicionais disponíveis nos nossos planos Premium.
-            </p>
-
-            <div class="planos-intro-nota">
-                <i class="fa-solid fa-circle-check"></i>
-                <span>Podes começar gratuitamente, sem subscrição.</span>
-            </div>
+            <h1>O TEU ESTUDO, MAIS ORGANIZADO.</h1>
+            <p>Com videoaulas, exercícios práticos e resoluções explicadas, tens recursos para compreender melhor cada matéria e desenvolver as tuas competências em Contabilidade.</p>
         </section>
 
-        <!-- Planos -->
+        <!-- Planos: os três acessos permanecem visíveis -->
         <section class="planos-seccao" id="planos">
-            <div class="planos-seccao-cabecalho">
-                <span class="planos-etiqueta">ESCOLHE O TEU ACESSO</span>
-                <h2>Um ponto de partida para cada estudante.</h2>
-                <p>Compara os recursos disponíveis e escolhe a opção que corresponde às tuas necessidades.</p>
-            </div>
-
-            <div class="planos-grelha-principal">
-
-                <!-- Plano gratuito -->
+            <div class="planos-grelha-principal" id="lista-planos">
                 <article class="plano-cartao plano-free">
                     <div class="plano-cartao-topo">
                         <span class="plano-tipo">ACESSO GRATUITO</span>
                         <h3>Free</h3>
-                        <p>Para começar a aprender e praticar.</p>
-
-                        <div class="plano-valor">
-                            <span class="plano-moeda">MT</span>
-                            <strong>0</strong>
-                        </div>
-                        <span class="plano-periodo">Gratuito, sem prazo de validade.</span>
+                        <p>Para dar os primeiros passos e conhecer a plataforma.</p>
+                        <div class="plano-valor"><strong>0 MT</strong></div>
+                        <span class="plano-periodo">Gratuito, sem prazo de validade</span>
                     </div>
-
                     <div class="plano-cartao-conteudo">
-                        <p class="plano-lista-titulo">O que está incluído:</p>
-
+                        <p class="plano-lista-titulo">O que está incluído</p>
                         <ul class="plano-recursos">
-                            <li><i class="fa-solid fa-check"></i> Acesso aos exercícios de classificação patrimonial.</li>
-                            <li><i class="fa-solid fa-check"></i> Exercícios de lançamentos contabilísticos.</li>
-                            <li><i class="fa-solid fa-check"></i> Exercícios de nível básico, intermédio e avançado.</li>
-                            <li><i class="fa-solid fa-check"></i> Resolução completa dos exercícios 1, 2 e 3.</li>
-                            <li><i class="fa-solid fa-check"></i> Resoluções parciais dos exercícios 4 e 5, apenas com os lançamentos.</li>
-                            <li><i class="fa-solid fa-check"></i> Algumas fichas teóricas gratuitas.</li>
-                            <li><i class="fa-solid fa-check"></i> Acesso às videoaulas no YouTube.</li>
+                            <li><i class="fa-solid fa-check"></i>Videoaulas gratuitas no YouTube</li>
+                            <li><i class="fa-solid fa-check"></i>Exercícios iniciais</li>
+                            <li><i class="fa-solid fa-check"></i>Resoluções completas de alguns exercícios</li>
+                            <li><i class="fa-solid fa-check"></i>Fichas teóricas iniciais</li>
                         </ul>
-
-                        <a href="Cadastro/cadastro.html" class="plano-botao plano-botao-free">
-                            Começar gratuitamente
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
+                        <a href="Cadastro/cadastro.html" class="plano-botao plano-botao-free">Começar gratuitamente -></a>
                     </div>
                 </article>
 
-                <!-- Planos Premium gerados pelo planos.js -->
-                <div class="planos-premium-area" id="planos-premium">
-                    <div class="planos-premium-cabecalho">
-                        <span class="planos-tipo-premium">
-                            <i class="fa-solid fa-star"></i>
-                            ACESSO PREMIUM
-                        </span>
-                        <h3>Vai mais além nos teus estudos.</h3>
-                        <p>Mais recursos para praticar e compreender os procedimentos contabilísticos.</p>
+                <article class="plano-cartao plano-premium-cartao" data-plano="mensal">
+                    <div class="plano-cartao-topo">
+                        <span class="plano-tipo">ACESSO PREMIUM</span>
+                        <h3>Mensal</h3>
+                        <p>Flexibilidade para focar num mês de aulas ou preparação para testes.</p>
+                        <div class="plano-valor"><strong>99 MT</strong></div>
+                        <span class="plano-periodo">30 dias de acesso</span>
                     </div>
+                    <div class="plano-cartao-conteudo">
+                        <p class="plano-lista-titulo">O que está incluído</p>
+                        <ul class="plano-recursos">
+                            <li><i class="fa-solid fa-check"></i>Resoluções completas de todos os exercícios incluíndo Diário Geral, Livro Razão, Balancete e Balanço completos</li>
+                            <li><i class="fa-solid fa-check"></i>Explicações passo a passo dos procedimentos</li>
+                            <li><i class="fa-solid fa-check"></i>Exercícios de preparação para testes com resoluções e explicações</li>
+                            <li><i class="fa-solid fa-check"></i> Todas as Fichas teóricas e acesso a novos conteúdos adicionais enquanto a subscrição estiver ativa</li>
+                        </ul>
+                        <button type="button" class="plano-botao plano-botao-premium selecionar-plano" data-plano-id="mensal">Escolher plano mensal</button>
+                    </div>
+                </article>
 
-                    <div id="lista-planos" class="planos-grelha"></div>
-                </div>
-
+                <article class="plano-cartao plano-premium-cartao plano-destaque-cartao" data-plano="semestral">
+                    <div class="plano-selo">MAIS VANTAJOSO PARA O SEMESTRE</div>
+                    <div class="plano-cartao-topo">
+                        <span class="plano-tipo">ACESSO PREMIUM</span>
+                        <h3>Semestral</h3>
+                        <p>Acompanhamento contínuo durante todo o semestre académico.</p>
+                        <div class="plano-valor"><strong>499 MT</strong></div>
+                    </div>
+                    <div class="plano-cartao-conteudo">
+                        <p class="plano-lista-titulo">O que está incluído</p>
+                        <ul class="plano-recursos">
+                            <li><i class="fa-solid fa-check"></i>Cerca de 83,17 MT/mês — poupa 95 MT face a 6 meses avulsos</li>
+                            <li><i class="fa-solid fa-check"></i>Todos os recursos e conteúdos Premium do plano Mensal por 180 dias</li>
+                            <li><i class="fa-solid fa-check"></i>Continuidade durante todo o semestre sem interrupções mensais</li>
+                            
+                        </ul>
+                        <button type="button" class="plano-botao plano-botao-premium selecionar-plano" data-plano-id="semestral">Escolher plano semestral</button>
+                    </div>
+                </article>
             </div>
 
             <!-- Avisos e estado dos pagamentos -->
@@ -209,142 +203,99 @@
         <!-- Comparação -->
         <section class="planos-seccao comparacao-seccao" id="comparacao">
             <div class="planos-seccao-cabecalho">
-                <span class="planos-etiqueta">COMPARA OS RECURSOS</span>
                 <h2>O que está disponível em cada plano?</h2>
-                <p>Consulta as diferenças entre o acesso gratuito e o acesso Premium.</p>
             </div>
-
+            
             <div class="comparacao-tabela">
-                <div class="comparacao-cabecalho">
-                    <span>Recursos</span>
-                    <span>Free</span>
-                    <span>Premium</span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Videoaulas no YouTube</span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Exercícios de classificação patrimonial</span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Exercícios de lançamentos contabilísticos</span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Resolução completa dos exercícios 1, 2 e 3</span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Resolução completa dos exercícios 4 e 5</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Livro Razão completo</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Balancete completo</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Balanço completo</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Exercícios de preparação para testes</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Resoluções e explicações dos testes</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Fichas teóricas gratuitas</span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Fichas teóricas exclusivas Premium</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Novos exercícios Premium</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-
-                <div class="comparacao-linha">
-                    <span>Actualizações dos materiais Premium</span>
-                    <span class="recurso-nao"><i class="fa-solid fa-minus"></i><span class="mobile-estado">Não incluído</span></span>
-                    <span class="recurso-sim"><i class="fa-solid fa-check"></i><span class="mobile-estado">Incluído</span></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Benefícios -->
-        <section class="planos-seccao beneficios-seccao">
-            <div class="planos-seccao-cabecalho">
-                <span class="planos-etiqueta">APRENDIZAGEM NA PRÁTICA</span>
-                <h2>Mais clareza na forma de estudar Contabilidade.</h2>
-                <p>Recursos pensados para apoiar o estudo e a prática dos conteúdos contabilísticos.</p>
+            <div class="comparacao-cabecalho">
+                <span>Recursos</span>
+                <span>Free</span>
+                <span>Premium</span>
             </div>
 
-            <div class="beneficios-grelha">
-                <article class="beneficio-item">
-                    <span class="beneficio-icone"><i class="fa-solid fa-calculator"></i></span>
-                    <h3>Praticar com exercícios</h3>
-                    <p>Consolida os conhecimentos através de exercícios de classificação e lançamentos contabilísticos.</p>
-                </article>
+            <div class="comparacao-linha">
+                <span>Videoaulas gratuitas no YouTube</span>
+                <span class="recurso-sim" data-plan="Free">Sim</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
 
-                <article class="beneficio-item">
-                    <span class="beneficio-icone"><i class="fa-solid fa-book-open"></i></span>
-                    <h3>Compreender os procedimentos</h3>
-                    <p>Acompanha as etapas e percebe como os diferentes procedimentos contabilísticos se relacionam.</p>
-                </article>
+            <div class="comparacao-linha">
+                <span>Exercícios de classificação patrimonial</span>
+                <span class="recurso-sim" data-plan="Free">Sim</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
 
-                <article class="beneficio-item">
-                    <span class="beneficio-icone"><i class="fa-solid fa-list-check"></i></span>
-                    <h3>Consultar resoluções detalhadas</h3>
-                    <p>Analisa as resoluções e acompanha o desenvolvimento dos exercícios.</p>
-                </article>
+            <div class="comparacao-linha">
+                <span>Exercícios de lançamentos contabilísticos</span>
+                <span class="recurso-sim" data-plan="Free">Sim</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
 
-                <article class="beneficio-item">
-                    <span class="beneficio-icone"><i class="fa-solid fa-file-lines"></i></span>
-                    <h3>Estudar com fichas teóricas</h3>
-                    <p>Consulta materiais de apoio para rever conceitos e conteúdos de Contabilidade.</p>
-                </article>
+            <div class="comparacao-linha">
+                <span>Resolução completa dos exercícios 1 e 2</span>
+                <span class="recurso-sim" data-plan="Free">Sim</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
 
-                <article class="beneficio-item">
-                    <span class="beneficio-icone"><i class="fa-solid fa-layer-group"></i></span>
-                    <h3>Conteúdos organizados</h3>
-                    <p>Encontra os recursos de aprendizagem organizados por temas e matérias.</p>
-                </article>
+            <div class="comparacao-linha">
+                <span>Explicações dos exercícios 1 e 2</span>
+                <span class="recurso-sim" data-plan="Free">Sim</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Exercícios adicionais de lançamentos contabilísticos</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Resolução completa dos restantes exercícios</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Diário Geral, Livro Razão, Balancete e Balanço completos</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Explicações passo a passo dos procedimentos contabilísticos</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Exercícios de preparação para testes</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Resoluções e explicações dos testes</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Fichas teóricas iniciais</span>
+                <span class="recurso-sim" data-plan="Free">Sim</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Acesso a todas as fichas teóricas</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
+
+            <div class="comparacao-linha">
+                <span>Novos conteúdos e actualizações dos materiais</span>
+                <span class="recurso-nao" data-plan="Free">Não</span>
+                <span class="recurso-sim" data-plan="Premium">Sim</span>
+            </div>
             </div>
         </section>
 
@@ -353,49 +304,14 @@
             <div class="planos-seccao-cabecalho">
                 <span class="planos-etiqueta">PRECISAS DE AJUDA?</span>
                 <h2>Perguntas frequentes.</h2>
-                <p>Algumas respostas para esclarecer as tuas dúvidas sobre os planos.</p>
             </div>
 
             <div class="faq-lista">
-                <details class="faq-item">
-                    <summary>Posso utilizar a EIContabilidade gratuitamente?</summary>
-                    <p>Sim. Podes criar uma conta gratuita e aceder aos recursos incluídos no plano Free, sem subscrição.</p>
-                </details>
 
-                <details class="faq-item">
-                    <summary>Qual é a diferença entre o Free e o Premium?</summary>
-                    <p>O Free disponibiliza exercícios e materiais seleccionados. O Premium acrescenta resoluções completas, Livro Razão, Balancete, Balanço, exercícios de preparação para testes e fichas teóricas exclusivas.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Como funcionam as subscrições?</summary>
-                    <p>O plano mensal dá acesso durante 30 dias e o semestral durante 180 dias. O acesso aos recursos Premium depende da validade da subscrição.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Posso pagar através de M-Pesa ou e-Mola?</summary>
-                    <p>A integração de pagamentos ainda não está disponível. Quando for activada, esta página apresentará as opções de pagamento suportadas.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>O que acontece quando a minha subscrição termina?</summary>
-                    <p>Quando a subscrição expira, o acesso aos recursos Premium é bloqueado. Os recursos disponíveis no plano Free continuam acessíveis.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Posso renovar a minha subscrição?</summary>
-                    <p>Sim. Poderás renovar a subscrição. O acesso Premium será disponibilizado novamente depois de o pagamento ser confirmado.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>As videoaulas estão disponíveis directamente no site?</summary>
-                    <p>Não. As videoaulas são disponibilizadas no canal da EIContabilidade no YouTube.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Posso descarregar as fichas teóricas?</summary>
-                    <p>Os materiais são consultados dentro da plataforma. Actualmente, não existe um botão de descarregamento.</p>
-                </details>
+            <details class="faq-item">
+                <summary>Posso descarregar as fichas teóricas?</summary>
+                <p>Os materiais são consultados dentro da plataforma. Actualmente, não existe um botão de descarregamento.</p>
+            </details>
             </div>
         </section>
 
@@ -407,11 +323,10 @@
 
             <div class="planos-cta-botoes">
                 <a href="Cadastro/cadastro.html" class="plano-botao plano-botao-claro">
-                    Começar gratuitamente
-                    <i class="fa-solid fa-arrow-right"></i>
+                    Começar gratuitamente ->
                 </a>
 
-                <a href="#planos-premium" class="plano-botao plano-botao-contorno">
+                <a href="#planos" class="plano-botao plano-botao-contorno">
                     Ver planos Premium
                 </a>
             </div>

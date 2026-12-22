@@ -13,8 +13,8 @@ const erroForm = $("erro-form");
 const btnPagar = $("btn-pagar");
 const estado = $("estado");
 
-// SÃ³ para mostrar os planos enquanto os pagamentos estÃ£o desligados.
-// A cobranÃ§a usa SEMPRE o preÃ§o do backend: o site sÃ³ envia o identificador do plano.
+// Preços apresentados quando os pagamentos automáticos estão desligados.
+// A cobrança usa SEMPRE o preço do backend: o site só envia o identificador do plano.
 const PLANOS_VISUAIS = [
     { id: "mensal", nome: "Mensal", valorMzn: 99, dias: 30 },
     { id: "semestral", nome: "Semestral", valorMzn: 499, dias: 180 }
@@ -22,8 +22,8 @@ const PLANOS_VISUAIS = [
 
 const NOMES_METODO = { MPESA: "M-Pesa", EMOLA: "e-Mola" };
 const DICAS = {
-    MPESA: "M-Pesa: nÃºmeros que comeÃ§am por 84 ou 85.",
-    EMOLA: "e-Mola: nÃºmeros que comeÃ§am por 86, 87 ou 88."
+    MPESA: "M-Pesa: números que começam por 84 ou 85.",
+    EMOLA: "e-Mola: números que começam por 86, 87 ou 88."
 };
 
 let planos = [];
@@ -42,96 +42,17 @@ function formatarData(ms) {
 // ---------- Planos ----------
 
 function desenharPlanos() {
-    listaPlanos.textContent = "";
-
-    const mensal = planos.find((p) => p.id === "mensal");
-    const semestral = planos.find((p) => p.id === "semestral");
-
-    for (const p of planos) {
-        const cartao = document.createElement("button");
-        cartao.type = "button";
-        cartao.className = "plano" + (planoEscolhido === p.id ? " escolhido" : "");
-        cartao.dataset.id = p.id;
-        cartao.disabled = false;
-
-        const nome = document.createElement("span");
-        nome.className = "plano-nome";
-        nome.textContent = p.nome;
-
-        const preco = document.createElement("span");
-        preco.className = "plano-preco";
-        preco.textContent = p.valorMzn.toLocaleString("pt-MZ") + " MT";
-
-        const dur = document.createElement("span");
-        dur.className = "plano-duracao";
-        dur.textContent = p.id === "semestral" ? "6 meses de acesso" : "30 dias de acesso";
-
-        cartao.append(nome, preco, dur);
-
-        if (p.id === "semestral" && mensal && semestral) {
-            const equivalente = document.createElement("span");
-            equivalente.className = "plano-equivalente";
-            equivalente.textContent = (p.valorMzn / 6).toFixed(2).replace(".", ",") + " MT por mês";
-
-            const economia = mensal.valorMzn * 6 - p.valorMzn;
-            const poupanca = document.createElement("span");
-            poupanca.className = "plano-poupanca";
-            poupanca.textContent = economia > 0
-                ? `Poupa ${economia} MT (cerca de ${Math.round(economia / (mensal.valorMzn * 6) * 100)}%)`
-                : "Pagamento único por 6 meses";
-
-            const destaque = document.createElement("span");
-            destaque.className = "plano-destaque";
-            destaque.textContent = "Mais económico";
-
-            cartao.append(destaque, equivalente, poupanca);
-        }
-
-        if (p.id === "mensal" || p.id === "semestral") {
-            const subtitulo = document.createElement("span");
-            subtitulo.className = "plano-descricao";
-            subtitulo.textContent = "Para aprofundar os teus estudos de Contabilidade.";
-            cartao.appendChild(subtitulo);
-
-            const beneficios = [
-                "Resoluções completas de todos os exercícios Premium.",
-                "Livro Razão, Balancete e Balanço completos.",
-                "Explicações detalhadas dos procedimentos.",
-                "Exercícios de preparação para testes.",
-                "Resoluções e explicações dos testes.",
-                "Fichas teóricas exclusivas.",
-                "Novos conteúdos enquanto a subscrição estiver activa."
-            ];
-
-            const lista = document.createElement("span");
-            lista.className = "plano-beneficios";
-
-            for (const beneficio of beneficios) {
-                const item = document.createElement("span");
-                item.className = "plano-beneficio";
-                item.textContent = "✓ " + beneficio;
-                lista.appendChild(item);
-            }
-
-            cartao.appendChild(lista);
-        }
-
-        const accao = document.createElement("span");
-        accao.className = "plano-acao";
-        accao.textContent = p.id === "mensal"
-            ? "Escolher plano mensal"
-            : "Escolher plano semestral";
-        cartao.appendChild(accao);
-
-        cartao.addEventListener("click", () => escolherPlano(p.id));
-        listaPlanos.appendChild(cartao);
-    }
+    document.querySelectorAll(".selecionar-plano").forEach((botao) => {
+        if (botao.dataset.listener === "true") return;
+        botao.dataset.listener = "true";
+        botao.addEventListener("click", () => escolherPlano(botao.dataset.planoId));
+    });
 }
 
 function escolherPlano(id) {
     planoEscolhido = id;
     desenharPlanos();
-    actualizarBotao();
+    atualizarBotao();
     if (!PAGAMENTOS_ACTIVOS) {
         form.style.display = "none";
         texto(aviso, `O plano ${planos.find((p) => p.id === id)?.nome || ""} foi seleccionado. Os pagamentos ainda não estão disponíveis. Em breve poderás subscrever aqui.`);
@@ -146,12 +67,12 @@ function escolherPlano(id) {
 
 function planoSelecionado() { return planos.find((p) => p.id === planoEscolhido) || null; }
 
-function actualizarBotao() {
+function atualizarBotao() {
     const p = planoSelecionado();
     texto(btnPagar, p ? `Pagar ${p.valorMzn} MT` : "Pagar");
 }
 
-// ---------- FormulÃ¡rio ----------
+// ---------- Formulário ----------
 
 function metodoEscolhido() { return form.querySelector('input[name="metodo"]:checked').value; }
 
@@ -163,9 +84,9 @@ function normalizarTelefone(t) {
     return /^\d{9}$/.test(n) ? n : null;
 }
 
-// ValidaÃ§Ã£o sÃ³ para ajudar o aluno; o backend valida tudo outra vez.
+// Validação só para ajudar o aluno; o backend valida tudo outra vez.
 function validarLocal(metodo, tel) {
-    if (!tel) return "Escreve um nÃºmero com 9 dÃ­gitos.";
+    if (!tel) return "Escreve um número com 9 dígitos.";
     const prefixos = metodo === "MPESA" ? ["84", "85"] : ["86", "87", "88"];
     if (!prefixos.includes(tel.slice(0, 2))) return DICAS[metodo];
     return null;
@@ -192,15 +113,15 @@ form.addEventListener("submit", async (e) => {
     texto(btnPagar, "A enviar...");
 
     try {
-        // SÃ³ estes trÃªs campos seguem para o backend.
+        // Só estes três campos seguem para o backend.
         const r = await chamar("criarPagamento")({ planoId: planoEscolhido, metodo, telefone });
         acompanhar(r.data.pagamentoId, r.data);
     } catch (erro) {
         const id = erro && erro.details && erro.details.pagamentoId;
-        if (id) { acompanhar(id, null); return; }          // jÃ¡ havia um pagamento em curso: retoma-o
+        if (id) { acompanhar(id, null); return; }          // já havia um pagamento em curso: retoma-o
         mostrarErroForm(mensagemDeErro(erro));
         btnPagar.disabled = false;
-        actualizarBotao();
+        atualizarBotao();
     }
 });
 
@@ -212,10 +133,10 @@ function mostrarErroForm(msg) {
 function mensagemDeErro(erro) {
     const codigo = erro && erro.code;
     if (codigo === "functions/not-found" || codigo === "functions/unavailable" || codigo === "functions/internal") {
-        return "Os pagamentos estÃ£o temporariamente indisponÃ­veis. Tenta novamente mais tarde.";
+        return "Os pagamentos estão temporariamente indisponíveis. Tenta novamente mais tarde.";
     }
-    if (codigo === "functions/unauthenticated") return "Inicia sessÃ£o para continuar.";
-    return (erro && erro.message) || "NÃ£o foi possÃ­vel iniciar o pagamento. Tenta novamente.";
+    if (codigo === "functions/unauthenticated") return "Inicia sessão para continuar.";
+    return (erro && erro.message) || "Não foi possível iniciar o pagamento. Tenta novamente.";
 }
 
 // ---------- Acompanhar o pagamento (sem consultar a Pagar a partir do navegador) ----------
@@ -235,7 +156,7 @@ function acompanhar(pagamentoId, inicial) {
         const exp = d.expiraEmResultante && d.expiraEmResultante.toMillis ? d.expiraEmResultante.toMillis() : null;
         mostrarEstado(d.estado, d.mensagemSegura, exp);
     }, () => {
-        mostrarEstado("PENDING", "NÃ£o conseguimos actualizar o estado automaticamente. Usa â€œVerificar agoraâ€.", null);
+        mostrarEstado("PENDING", "Não conseguimos atualizar o estado automaticamente. Usa “Verificar agora”.", null);
     });
 }
 
@@ -254,20 +175,20 @@ function mostrarEstado(est, mensagem, expiraMs) {
         caixa.className = "estado sucesso";
         texto($("estado-titulo"), "Pagamento confirmado!");
         texto($("estado-texto"), expiraMs
-            ? `A tua subscriÃ§Ã£o estÃ¡ activa atÃ© ${formatarData(expiraMs)}.`
-            : "A tua subscriÃ§Ã£o estÃ¡ activa.");
+            ? `A tua subscrição está ativa até ${formatarData(expiraMs)}.`
+            : "A tua subscrição está ativa.");
         botoes({ sucesso: true });
         if (cancelarEscuta) { cancelarEscuta(); cancelarEscuta = null; }
     } else if (est === "FAILED" || est === "CANCELLED" || est === "REJEITADO") {
         caixa.className = "estado erro";
-        texto($("estado-titulo"), "O pagamento nÃ£o foi concluÃ­do");
-        texto($("estado-texto"), mensagem || "NÃ£o foi cobrado nenhum valor. Podes tentar novamente.");
+        texto($("estado-titulo"), "O pagamento não foi concluído");
+        texto($("estado-texto"), mensagem || "Não foi cobrado nenhum valor. Podes tentar novamente.");
         botoes({ novamente: true });
         if (cancelarEscuta) { cancelarEscuta(); cancelarEscuta = null; }
     } else if (est === "RECONCILIATION_REQUIRED") {
         caixa.className = "estado info";
         texto($("estado-titulo"), "Estamos a confirmar o teu pagamento");
-        texto($("estado-texto"), "NÃ£o repitas o pagamento. Podes sair desta pÃ¡gina: o resultado aparece no teu histÃ³rico.");
+        texto($("estado-texto"), "Não repitas o pagamento. Podes sair desta página: o resultado aparece no teu histórico.");
         botoes({ verificar: true });
     } else if (est === "REFUNDED") {
         caixa.className = "estado info";
@@ -276,9 +197,9 @@ function mostrarEstado(est, mensagem, expiraMs) {
         botoes({ novamente: true });
     } else {
         caixa.className = "estado info";
-        texto($("estado-titulo"), "Confirma no teu telemÃ³vel");
+        texto($("estado-titulo"), "Confirma no teu telemóvel");
         texto($("estado-texto"), mensagem
-            || `Vai aparecer um pedido do ${metodo} no teu telemÃ³vel. Introduz o PIN para concluir. Esta pÃ¡gina actualiza sozinha.`);
+            || `Vai aparecer um pedido do ${metodo} no teu telemóvel. Introduz o PIN para concluir. Esta página atualiza sozinha.`);
         botoes({ verificar: true });
     }
 }
@@ -291,7 +212,7 @@ $("btn-verificar").addEventListener("click", async () => {
     try {
         await chamar("verificarPagamento")({ pagamentoId: pagamentoActual });
     } catch (e) { /* o estado real chega pelo Firestore */ }
-    setTimeout(() => { bloqueioVerificar = false; btn.disabled = false; }, 15000);   // no mÃ¡x. 1 consulta / 15 s
+    setTimeout(() => { bloqueioVerificar = false; btn.disabled = false; }, 15000);   // no máx. 1 consulta / 15 s
 });
 
 $("btn-novamente").addEventListener("click", () => {
@@ -301,7 +222,7 @@ $("btn-novamente").addEventListener("click", () => {
     listaPlanos.style.display = "grid";
     form.style.display = "block";
     btnPagar.disabled = false;
-    actualizarBotao();
+    atualizarBotao();
 });
 
 // ---------- Arranque ----------
@@ -313,14 +234,23 @@ async function carregarPlanos() {
         planos = Array.isArray(r.data) ? r.data : [];
     } catch (e) {
         planos = [];
-        texto(aviso, "NÃ£o foi possÃ­vel carregar os planos. Tenta novamente mais tarde.");
+        texto(aviso, "Não foi possível carregar os planos. Tenta novamente mais tarde.");
         aviso.className = "aviso erro";
     }
 }
 
 async function iniciar() {
+    const avisoPagamentos = document.querySelector(".pagamentos-aviso");
+    const respostaPagamentoFaq = $("faq-pagamento-resposta");
+    if (PAGAMENTOS_ACTIVOS) {
+        if (avisoPagamentos) avisoPagamentos.textContent = "Seleciona o plano pretendido para consultar as opções de pagamento disponíveis.";
+        if (respostaPagamentoFaq) respostaPagamentoFaq.textContent = "Podes iniciar a subscrição nesta página e escolher M-Pesa ou e-Mola como meio de pagamento.";
+    } else {
+        if (avisoPagamentos) avisoPagamentos.textContent = "Os pagamentos automáticos ainda não estão disponíveis neste momento. Em breve poderás ativar a tua subscrição diretamente aqui.";
+        if (respostaPagamentoFaq) respostaPagamentoFaq.textContent = "Os meios de pagamento previstos são M-Pesa e e-Mola. Os pagamentos automáticos ainda não estão disponíveis neste momento; a ativação será anunciada nesta página.";
+    }
     if (!PAGAMENTOS_ACTIVOS) {
-        texto(aviso, "Os pagamentos ainda nÃ£o estÃ£o disponÃ­veis. Em breve poderÃ¡s subscrever aqui.");
+        texto(aviso, "Os pagamentos ainda não estão disponíveis. Em breve poderás subscrever aqui.");
         aviso.className = "aviso info";
     }
     await carregarPlanos();
@@ -336,7 +266,7 @@ async function iniciar() {
     onAuthStateChanged(auth, (user) => {
         utilizador = user;
         if (!user) {
-            texto(aviso, "Para subscrever, inicia sessÃ£o ou cria a tua conta.");
+            texto(aviso, "Para subscrever, inicia sessão ou cria a tua conta.");
             aviso.className = "aviso info";
             aviso.appendChild(document.createTextNode(" "));
             const a = document.createElement("a");

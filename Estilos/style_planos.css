@@ -1127,3 +1127,142 @@ body.pagina-planos {
         transition: none;
     }
 }
+
+/* Ajustes finais da grelha de três planos */
+.pagina-planos .planos-grelha-principal {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.pagina-planos .plano-cartao {
+    position: relative;
+    padding: 25px 22px;
+}
+
+.pagina-planos .plano-valor strong {
+    font-size: 36px;
+}
+
+.pagina-planos .plano-recursos {
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.pagina-planos .plano-recursos li {
+    font-size: 12px;
+}
+
+.pagina-planos .plano-botao-premium {
+    width: 100%;
+    margin-top: auto;
+    color: #fff;
+    background: #1D52F2;
+    border-color: #1D52F2;
+}
+
+.pagina-planos .plano-botao-premium:hover {
+    background: #1745d0;
+}
+
+.pagina-planos .plano-destaque-cartao {
+    border: 2px solid #1D52F2;
+    box-shadow: 0 10px 30px rgba(29, 82, 242, .09);
+}
+
+.pagina-planos .plano-selo {
+    margin: -25px -22px 20px;
+    padding: 10px 12px;
+    border-radius: 12px 12px 0 0;
+    color: #fff;
+    background: #1D52F2;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+}
+
+.pagina-planos .pagamentos-info {
+    padding-top: 12px;
+}
+
+.pagina-planos .pagamentos-info-conteudo {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 28px;
+    align-items: center;
+    padding: 26px 30px;
+    border: 1px solid #e3e9f2;
+    border-radius: 12px;
+    background: #f8faff;
+}
+
+.pagina-planos .pagamentos-info-conteudo h2 {
+    margin: 0 0 14px;
+    color: #17233b;
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+}
+
+.pagina-planos .pagamentos-info-conteudo p {
+    margin: 8px 0 0;
+    color: #657187;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.pagina-planos .pagamentos-info-conteudo .pagamentos-aviso {
+    margin: 0;
+    padding: 15px 17px;
+    border-left: 3px solid #1D52F2;
+    border-radius: 5px;
+    background: #fff;
+    color: #46546b;
+}
+
+@media (max-width: 950px) {
+    .pagina-planos .planos-grelha-principal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pagina-planos .plano-free {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .pagina-planos .planos-grelha-principal {
+        grid-template-columns: 1fr;
+    }
+    .pagina-planos .plano-free {
+        grid-column: auto;
+    }
+    .pagina-planos .plano-cartao {
+        max-width: none;
+        padding: 23px 19px;
+    }
+    .pagina-planos .plano-selo {
+        margin: -23px -19px 19px;
+    }
+    .pagina-planos .pagamentos-info-conteudo {
+        grid-template-columns: 1fr;
+        padding: 22px 19px;
+        gap: 17px;
+    }
+}
+
+
+/* Valores textuais explícitos na comparação */
+.pagina-planos .recurso-sim,
+.pagina-planos .recurso-nao {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .pagina-planos .comparacao-linha > span:not(:first-child)::before {
+        content: attr(data-plan);
+        color: #53627a;
+        font-size: 10px;
+        font-weight: 700;
+    }
+}

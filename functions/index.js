@@ -1,13 +1,13 @@
-'use strict';
+﻿'use strict';
 
 // Pontos de entrada do backend (Firebase Cloud Functions v2).
 //
 //  - criarPagamento ........ chamada pelo site (aluno autenticado): inicia um pagamento
 //  - verificarPagamento .... chamada pelo site: "verificar agora" (limitada)
-//  - listarPlanos .......... chamada pelo site: planos e preços (só leitura)
-//  - pagarWebhook .......... chamado PELA PAGAR (HTTP público, validado por assinatura)
+//  - listarPlanos .......... chamada pelo site: planos e preÃ§os (sÃ³ leitura)
+//  - pagarWebhook .......... chamado PELA PAGAR (HTTP pÃºblico, validado por assinatura)
 //  - reconciliarPagamentos . agendada: consulta pedidos pendentes
-//  - expirarSubscricoes .... agendada: fecha subscrições vencidas
+//  - expirarSubscricoes .... agendada: fecha subscriÃ§Ãµes vencidas
 //
 // Segredos (nunca no Git): PAGAR_API_KEY, PAGAR_SIGNING_SECRET, PAGAR_WEBHOOK_SECRET.
 
@@ -25,7 +25,8 @@ const { ErroNegocio } = require('./src/erros');
 
 initializeApp();
 
-const REGIAO = 'africa-south1';   // Joanesburgo (a mesma região do Firestore)
+const REGIAO = 'africa-south1';
+const REGIAO_AGENDAMENTOS = 'me-central1';   // Joanesburgo (a mesma regiÃ£o do Firestore)
 
 const PAGAR_API_KEY = defineSecret('PAGAR_API_KEY');
 const PAGAR_SIGNING_SECRET = defineSecret('PAGAR_SIGNING_SECRET');
@@ -67,7 +68,7 @@ function paraHttpsError(e) {
 }
 
 function exigirSessao(request) {
-    if (!request.auth) throw new HttpsError('unauthenticated', 'Inicia sessão para continuar.');
+    if (!request.auth) throw new HttpsError('unauthenticated', 'Inicia sessÃ£o para continuar.');
     return request.auth.uid;
 }
 
@@ -75,7 +76,7 @@ exports.criarPagamento = onCall({ region: REGIAO, secrets: SEGREDOS_API }, async
     const uid = exigirSessao(request);
     const d = request.data || {};
     try {
-        // Só estes três campos são lidos. Qualquer valor/preço enviado pelo site é ignorado.
+        // SÃ³ estes trÃªs campos sÃ£o lidos. Qualquer valor/preÃ§o enviado pelo site Ã© ignorado.
         return await servico().criarPagamento({ uid, planoId: d.planoId, metodo: d.metodo, telefone: d.telefone });
     } catch (e) { throw paraHttpsError(e); }
 });
@@ -93,9 +94,9 @@ exports.listarPlanos = onCall({ region: REGIAO }, async () => {
 });
 
 exports.pagarWebhook = onRequest({ region: REGIAO, secrets: SEGREDOS_API }, async (req, res) => {
-    if (req.method !== 'POST') { res.status(405).send('Método não permitido'); return; }
+    if (req.method !== 'POST') { res.status(405).send('MÃ©todo nÃ£o permitido'); return; }
     try {
-        // req.rawBody = bytes exactos recebidos (a assinatura é calculada sobre eles)
+        // req.rawBody = bytes exactos recebidos (a assinatura Ã© calculada sobre eles)
         const r = await servico().processarWebhook({ rawBody: req.rawBody, cabecalhos: req.headers });
         res.status(200).json({ ok: true, resultado: r.resultado });
     } catch (e) {
@@ -106,19 +107,20 @@ exports.pagarWebhook = onRequest({ region: REGIAO, secrets: SEGREDOS_API }, asyn
 });
 
 exports.reconciliarPagamentos = onSchedule(
-    { region: REGIAO, schedule: 'every 5 minutes', timeZone: 'Africa/Maputo', secrets: SEGREDOS_API },
-    async () => { logger.info('Reconciliação', await servico().reconciliar()); }
+    { region: REGIAO_AGENDAMENTOS, schedule: 'every 5 minutes', timeZone: 'Africa/Maputo', secrets: SEGREDOS_API },
+    async () => { logger.info('ReconciliaÃ§Ã£o', await servico().reconciliar()); }
 );
 
 exports.expirarSubscricoes = onSchedule(
-    { region: REGIAO, schedule: 'every day 03:00', timeZone: 'Africa/Maputo' },
+    { region: REGIAO_AGENDAMENTOS, schedule: 'every day 03:00', timeZone: 'Africa/Maputo' },
     async () => {
         const s = criarServico({
             repo: criarRepoFirestore(getFirestore()),
-            pagar: { get: async () => { throw new Error('não usado'); }, post: async () => { throw new Error('não usado'); } },
+            pagar: { get: async () => { throw new Error('nÃ£o usado'); }, post: async () => { throw new Error('nÃ£o usado'); } },
             webhookSecret: '',
             log
         });
-        logger.info('Expiração', await s.expirarSubscricoes());
+        logger.info('ExpiraÃ§Ã£o', await s.expirarSubscricoes());
     }
 );
+

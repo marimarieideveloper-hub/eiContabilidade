@@ -86,6 +86,11 @@ function ligacoesDeConta() {
 }
 
 function aplicarUtilizador(nome) {
+    // "Começar gratuitamente": quem já tem sessão vai para o Início; quem não tem, cria conta
+    document.querySelectorAll("a[data-comecar]").forEach((a) => {
+        a.href = url(nome ? "index.html" : "Cadastro/cadastro.html");
+    });
+
     ligacoesDeConta().forEach((a) => {
         if (nome) {
             a.href = url("conta.html");

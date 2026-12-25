@@ -40,7 +40,14 @@ body{
     background-color: var(--cinzeto-claro);
 
     min-height: 100vh;
-   
+
+    /* Rodapé sempre no fundo, mesmo em páginas com pouco conteúdo */
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1 0 auto;
 }
 
     h1, h2, h3,
@@ -220,6 +227,11 @@ main {
     box-shadow: 0 5px 15px var(--sombra);
     margin-bottom: 25px;
 
+}
+
+/* Espaço entre os temas */
+.disciplinas details + details {
+    margin-top: 12px;
 }
 
 /* SUMMARY */
@@ -831,33 +843,15 @@ img {
 /* =====================================================
    PÁGINAS INTERNAS (Temas, A minha conta)
    Usam o mesmo cabeçalho da página inicial, só que mais
-   baixo. No telemóvel ficam só com o fundo azul, sem
-   figuras, para não ocupar o ecrã nem cortar nada.
+   baixo no PC. No telemóvel usam a mesma imagem das
+   outras páginas.
    (no HTML: class="hero hero-inicio hero-pagina")
 ===================================================== */
 
-.hero-pagina {
-    min-height: clamp(300px, 33.34vw, 520px);
-}
+@media (min-width: 701px) {
 
-@media (max-width: 700px) {
-
-    .hero-inicio.hero-pagina {
-        background-image: linear-gradient(180deg, #195DFC 0%, #1A6CFC 100%);
-        min-height: 0;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 40px 18px 45px;
-    }
-
-    .hero-inicio.hero-pagina h1 {
-        max-width: 100%;
-        font-size: 1.8rem;
-    }
-
-    .hero-inicio.hero-pagina p {
-        max-width: 100%;
+    .hero-pagina {
+        min-height: clamp(300px, 33.34vw, 520px);
     }
 }
 
@@ -890,4 +884,24 @@ img {
     .hero-inicio p {
         max-width: 62%;
     }
+}
+
+/* =====================================================
+   CABEÇALHO SIMPLES (exercícios e A minha conta):
+   baixo, só azul, sem figuras, em todos os ecrãs.
+   (no HTML: class="hero hero-inicio hero-disciplina")
+===================================================== */
+
+.hero.hero-inicio.hero-disciplina {
+    background-image: linear-gradient(180deg, #195DFC 0%, #1A6CFC 100%);
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 36px 18px 40px;
+}
+
+.hero.hero-inicio.hero-disciplina h1,
+.hero.hero-inicio.hero-disciplina p {
+    max-width: 760px;
 }

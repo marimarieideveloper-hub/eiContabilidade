@@ -972,3 +972,18 @@ html {
 .diario tr.lancamento-destaque td {
     animation: destaqueLancamento 2.6s ease-out;
 }
+
+
+/* Telemóvel: avisa que o Diário Geral continua para o lado */
+@media (max-width: 700px) {
+    .diario-container::before {
+        content: "⇆ Desliza a tabela para o lado para ver o Débito e o Crédito";
+        display: block;
+        position: sticky;
+        left: 0;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1B52F0;
+    }
+}

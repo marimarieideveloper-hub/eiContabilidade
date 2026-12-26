@@ -905,3 +905,45 @@ img {
 .hero.hero-inicio.hero-disciplina p {
     max-width: 760px;
 }
+
+/* CARTÃO DA DISCIPLINA (Início) */
+.disciplinas h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.cartao-disciplina {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 18px;
+    border-radius: 12px;
+    background: #F2F2F2;
+    color: #111;
+    text-align: center;
+    text-decoration: none;
+}
+
+.cartao-disciplina i {
+    font-size: 2rem;
+    color: #1B52F0;
+}
+
+.cartao-disciplina strong {
+    font-size: 1.2rem;
+}
+
+.cartao-botao {
+    margin-top: 6px;
+    padding: 11px 22px;
+    border-radius: 8px;
+    background: #1B52F0;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Mesmo espaçamento entre exercícios, em todos os temas */
+.lista-disciplinas + .lista-disciplinas {
+    margin-top: 10px;
+}

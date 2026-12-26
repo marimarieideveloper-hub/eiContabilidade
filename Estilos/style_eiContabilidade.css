@@ -947,3 +947,40 @@ img {
 .lista-disciplinas + .lista-disciplinas {
     margin-top: 10px;
 }
+
+/* Botão de videoaulas e redes sociais lado a lado (Início) */
+.youtube a.botao-video {
+    width: auto;
+    padding: 0 20px;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.redes-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.youtube .redes-links a {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+}
+
+.redes-links img {
+    width: 36px;
+    height: 36px;
+}
+
+.feedback summary {
+    text-align: center;
+}
+
+.feedback details[open] summary {
+    margin-bottom: 20px;
+}

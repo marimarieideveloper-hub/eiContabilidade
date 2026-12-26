@@ -984,3 +984,15 @@ img {
 .feedback details[open] summary {
     margin-bottom: 20px;
 }
+
+/* PRIVACIDADE E TERMOS */
+.pagina-legal { line-height: 1.65; }
+.pagina-legal .disciplinas { margin-top: 20px; }
+.pagina-legal h2 { font-size: 1.15rem; margin: 22px 0 8px; }
+.pagina-legal ul { padding-left: 20px; }
+
+/* Ligações no rodapé */
+.rodape-legal a { color: inherit; margin: 0 8px; font-size: 0.9rem; }
+
+.pagina-legal .disciplinas h2 { text-align: left; }
+.pagina-legal h1 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 6px; }

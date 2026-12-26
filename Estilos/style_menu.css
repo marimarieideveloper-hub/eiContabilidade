@@ -124,3 +124,23 @@ header nav a.nav-planos {
 header nav a.nav-planos:hover {
     background-color: rgba(255, 255, 255, 0.32);
 }
+
+
+/* BOTÃO FLUTUANTE DO WHATSAPP */
+.botao-whatsapp {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #25D366;
+    color: #fff;
+    font-size: 1.9rem;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 900;
+}

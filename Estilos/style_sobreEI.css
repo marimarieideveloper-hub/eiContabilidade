@@ -673,3 +673,6 @@ footer p {
         display: none;
     }
 }
+
+/* Ligações no rodapé */
+.rodape-legal a { color: inherit; margin: 0 8px; font-size: 0.9rem; }

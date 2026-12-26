@@ -129,3 +129,38 @@ try {
         console.warn("Não foi possível ligar ao Firebase:", e);
     }
 })();
+
+
+/* CONTACTOS: botão de WhatsApp e contactos nas páginas de Privacidade e Termos.
+   O número e o e-mail preenchem-se em contactos.js. */
+import("./contactos.js").then(({ WHATSAPP, EMAIL }) => {
+    const numero = (WHATSAPP || "").replace(/\D/g, "");
+    const ligacao = `https://wa.me/${numero}?text=${encodeURIComponent("Olá! Tenho uma dúvida sobre o eiContabilidade.")}`;
+
+    document.querySelectorAll("[data-contacto]").forEach((el) => {
+        const partes = [];
+        if (EMAIL) partes.push(`e-mail <a href="mailto:${EMAIL}">${EMAIL}</a>`);
+        if (numero) partes.push(`WhatsApp <a href="${ligacao}" target="_blank" rel="noopener">+${numero}</a>`);
+        if (partes.length) el.innerHTML = `Fala connosco por ${partes.join(" ou ")}.`;
+    });
+
+    // O botão aparece só na página inicial
+    const inicio = [url("index.html"), url(".")].includes(location.origin + location.pathname);
+    if (!numero || !inicio) return;
+
+    const botao = document.createElement("a");
+    botao.className = "botao-whatsapp";
+    botao.href = ligacao;
+    botao.target = "_blank";
+    botao.rel = "noopener";
+    botao.setAttribute("aria-label", "Falar connosco no WhatsApp");
+    botao.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+    document.body.appendChild(botao);
+});
+
+/* Ligações Privacidade | Termos no rodapé das páginas que ainda não as têm */
+const rodape = document.querySelector("footer");
+if (rodape && !rodape.querySelector(".rodape-legal")) {
+    rodape.insertAdjacentHTML("beforeend",
+        `<p class="rodape-legal"><a href="${url("privacidade.html")}">Privacidade</a><a href="${url("termos.html")}">Termos</a></p>`);
+}

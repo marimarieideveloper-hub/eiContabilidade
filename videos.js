@@ -4,7 +4,7 @@
 // Playlists completas
 export const PLAYLISTS = {
     youtube:  "https://youtube.com/playlist?list=PLPbhWzQTYY44&si=ju9M8sUKaodovBrB",
-    vimeo:    "",
+    vimeo:    "https://vimeo.com/showcase/12553079?fl=so&fe=fs",
     facebook: ""
 };
 

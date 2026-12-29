@@ -26,7 +26,7 @@ export const EPISODIOS = [
 
     { codigo: "08", titulo: "Laçamentos no Diário Geral usando Modelo Clássico", youtube: "", vimeo: "https://vimeo.com/1258634420?fl=pl&fe=sh", facebook: "" },
 
-    { codigo: "09", titulo: "Laçamento no Diário Geral usando o Modelo Francês no Diário Geral", youtube: "", vimeo: "https://vimeo.com/1258634422?fl=pl&fe=sh", facebook: "" },
+    { codigo: "09", titulo: "Laçamento no Diário Geral usando o Modelo Francês", youtube: "", vimeo: "https://vimeo.com/1258634422?fl=pl&fe=sh", facebook: "" },
 
     { codigo: "10", titulo: "Elaboração do Razão Esquemático", youtube: "", vimeo: "https://vimeo.com/1258634421?fl=tl&fe=ec", facebook: "" },
 

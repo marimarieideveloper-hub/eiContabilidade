@@ -70,7 +70,7 @@ function criarPainel() {
     const emUso = Object.keys(PLATAFORMAS).filter((c) =>
         [PLAYLISTS, ...EPISODIOS].some((l) => valido(l[c], c)));
     painel.append(el("div", { class: "video-aviso" },
-        el("p", {}, "Assistir pela aplicação pode ser mais confortável e dar mais controlo sobre a qualidade do vídeo, o que ajuda a gerir os teus dados móveis. Também podes assistir no navegador, sem instalar nada."),
+        el("p", {}, "Instalar e assistir pela aplicação pode ser mais confortável e dar mais controlo sobre a qualidade do vídeo, o que ajuda a gerir os teus dados móveis. Também podes assistir no navegador, sem instalar nada."),
         el("ul", {}, ...emUso.map((c) => el("li", {},
             PLATAFORMAS[c].nome + ": ",
             externa(PLATAFORMAS[c].android, "Android"), " · ",

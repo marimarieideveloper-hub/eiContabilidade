@@ -52,7 +52,7 @@ const botoes = (links) =>
 function criarPainel() {
     const fechar = el("button", { type: "button", class: "video-fechar", "aria-label": "Fechar" }, "×");
     const painel = el("dialog", { class: "video-painel", "aria-labelledby": "video-titulo" },
-        fechar, el("h2", { id: "video-titulo" }, "Contabilidade do Zero"));
+        fechar, el("h2", { id: "video-titulo" }, "Contabilidade Básica"));
 
     if (disponiveis(PLAYLISTS).length) {
         painel.append(el("h3", {}, "Playlists completas"), botoes(PLAYLISTS));
@@ -70,7 +70,7 @@ function criarPainel() {
     const emUso = Object.keys(PLATAFORMAS).filter((c) =>
         [PLAYLISTS, ...EPISODIOS].some((l) => valido(l[c], c)));
     painel.append(el("div", { class: "video-aviso" },
-        el("p", {}, "Se tiveres a aplicação instalada, podes assistir por ela: a reprodução pode ser mais confortável e dar mais controlo sobre a qualidade do vídeo, o que ajuda a gerir os teus dados móveis. O consumo depende das definições de cada plataforma. Também podes assistir no navegador, sem instalar nada."),
+        el("p", {}, "Assistir pela aplicação pode ser mais confortável e dar mais controlo sobre a qualidade do vídeo, o que ajuda a gerir os teus dados móveis. Também podes assistir no navegador, sem instalar nada."),
         el("ul", {}, ...emUso.map((c) => el("li", {},
             PLATAFORMAS[c].nome + ": ",
             externa(PLATAFORMAS[c].android, "Android"), " · ",

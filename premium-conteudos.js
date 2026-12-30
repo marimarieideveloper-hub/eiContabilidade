@@ -58,16 +58,25 @@ function activarExplicacoes(area) {
 function activarResolucao(area) {
     const botao = area.querySelector(".botao-resolucao");
     const resolucao = area.querySelector(".resolucao");
-    if (!botao || !resolucao) return;
-    const texto = botao.querySelector("span");
-    const icone = botao.querySelector("i");
-    const mostrar = (visivel) => {
-        resolucao.hidden = !visivel;
-        botao.setAttribute("aria-expanded", String(visivel));
-        if (texto) texto.textContent = visivel ? "Esconder Resolução" : "Ver Resolução";
-        if (icone) icone.className = visivel ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
-    };
-    botao.addEventListener("click", () => mostrar(resolucao.hidden));
+    if (!resolucao) return;
+
+    // O fragmento Premium chega sem o botão original da página. Depois de
+    // autorizado pelo servidor, a resolução deve ficar visível imediatamente.
+    resolucao.hidden = false;
+
+    if (botao) {
+        const texto = botao.querySelector("span");
+        const icone = botao.querySelector("i");
+        const mostrar = (visivel) => {
+            resolucao.hidden = !visivel;
+            botao.setAttribute("aria-expanded", String(visivel));
+            if (texto) texto.textContent = visivel ? "Esconder Resolução" : "Ver Resolução";
+            if (icone) icone.className = visivel ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+        };
+        mostrar(true);
+        botao.addEventListener("click", () => mostrar(resolucao.hidden));
+    }
+
     area.addEventListener("click", (evento) => {
         const link = evento.target.closest('a[href^="#"]');
         if (!link) return;
@@ -75,7 +84,7 @@ function activarResolucao(area) {
         const alvo = area.querySelector(`#${CSS.escape(id)}`);
         if (!alvo || !resolucao.contains(alvo)) return;
         evento.preventDefault();
-        if (resolucao.hidden) mostrar(true);
+        resolucao.hidden = false;
         requestAnimationFrame(() => alvo.scrollIntoView({ behavior: "smooth", block: "start" }));
     });
 }

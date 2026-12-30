@@ -64,21 +64,6 @@ function activarResolucao(area) {
     // autorizado pelo servidor, a resolução deve ficar visível imediatamente.
     resolucao.hidden = false;
 
-    // Preserva o alinhamento original das descrições no Diário Geral.
-    // A coluna c11 contém contas e descrições; datas, folios e valores
-    // mantêm os alinhamentos próprios definidos no conteúdo.
-    if (!area.querySelector("#premium-diario-alinhamento")) {
-        const estilo = document.createElement("style");
-        estilo.id = "premium-diario-alinhamento";
-        estilo.textContent = `
-            .resolucao .diario td.c11,
-            .resolucao .diario td.c11 > div {
-                text-align: left !important;
-            }
-        `;
-        area.appendChild(estilo);
-    }
-
     if (botao) {
         const texto = botao.querySelector("span");
         const icone = botao.querySelector("i");
@@ -119,6 +104,10 @@ document.querySelectorAll("[data-premium-content]").forEach((area) => {
                 try {
                     const resultado = await obterConteudo({ chave });
                     area.innerHTML = resultado.data.html;
+                    // A classe premium-gate centraliza o texto do bloqueio.
+                    // Removê-la após carregar o conteúdo restaura o alinhamento
+                    // normal de todas as secções, tabelas, explicações e notas.
+                    area.classList.remove("premium-gate");
                     area.dataset.carregado = "true";
                     activarResolucao(area);
                     activarExplicacoes(area);

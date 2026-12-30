@@ -5,18 +5,18 @@
 export const PLAYLISTS = {
     youtube:  "https://youtube.com/playlist?list=PLPbhWzQTYY44&si=ju9M8sUKaodovBrB",
     vimeo:    "https://vimeo.com/showcase/12553079?fl=so&fe=fs",
-    facebook: ""
+    facebook: "https://www.facebook.com/103148435972197/playlists/1581651627349691"
 };
 
 // Episódios, um por linha. O título é opcional.
 export const EPISODIOS = [
-    { codigo: "01", titulo: "O Que é Contabilidade? Para Que Serve e Onde se Aplica?", youtube: "https://youtu.be/PnhK0KBs29c?si=TJ34pQhMWLMmTDYG", vimeo: "https://vimeo.com/1258619706?fl=ip&fe=ec", facebook: "" },
+    { codigo: "01", titulo: "O Que é Contabilidade? Para Que Serve e Onde se Aplica?", youtube: "https://youtu.be/PnhK0KBs29c?si=TJ34pQhMWLMmTDYG", vimeo: "https://vimeo.com/1258619706?fl=ip&fe=ec", facebook: "https://facebook.com/reel/1836694004265649/" },
 
-    { codigo: "02", titulo: "Património: Bens, Direitos e Obrigações", youtube: "https://youtu.be/b55w3noVM6k?si=Oa5U0c53X8vmMPSA", vimeo: "https://vimeo.com/1258622902?fl=ip&fe=ec", facebook: "" },
+    { codigo: "02", titulo: "Património: Bens, Direitos e Obrigações", youtube: "https://youtu.be/b55w3noVM6k?si=Oa5U0c53X8vmMPSA", vimeo: "https://vimeo.com/1258622902?fl=ip&fe=ec", facebook: "https://facebook.com/reel/1918559069311598/" },
 
-    { codigo: "03", titulo: "Equação Patrimonial: Activo, Passivo e Capital Próprio", youtube: "https://youtu.be/YyveVsb2AGw?si=qI99dMgJ_suHGEU4", vimeo: "https://vimeo.com/1258625320?fl=ip&fe=ec", facebook: "" },
+    { codigo: "03", titulo: "Equação Patrimonial: Activo, Passivo e Capital Próprio", youtube: "https://youtu.be/YyveVsb2AGw?si=qI99dMgJ_suHGEU4", vimeo: "https://vimeo.com/1258625320?fl=ip&fe=ec", facebook: "https://facebook.com/reel/1654140876030100/" },
 
-    { codigo: "04", titulo: "Contas Contabilísticas: As 8 Classes do PGC-NIRF em Moçambique", youtube: "https://youtu.be/d-bmyBGIrDI?si=X9MuG4hw_YWjb-zx", vimeo: "https://vimeo.com/1258626945?fl=ip&fe=ec", facebook: "" },
+    { codigo: "04", titulo: "Contas Contabilísticas: As 8 Classes do PGC-NIRF em Moçambique", youtube: "https://youtu.be/d-bmyBGIrDI?si=X9MuG4hw_YWjb-zx", vimeo: "https://vimeo.com/1258626945?fl=ip&fe=ec", facebook: "https://www.facebook.com/share/v/1E5JVuLaVr/" },
 
     { codigo: "05", titulo: "Débito e Crédito: Como Funcionam na Contabilidade?", youtube: "https://youtu.be/iZswBMG8BUw?si=sExTMhDDfVzjS33d", vimeo: "https://vimeo.com/1258627961?fl=ip&fe=ec", facebook: "" },
 

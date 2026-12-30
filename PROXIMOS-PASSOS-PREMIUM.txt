@@ -1,0 +1,22 @@
+EIContabilidade — sistema de acesso Premium
+
+IMPORTANTE: a chave de desencriptação está num ficheiro separado e NÃO deve ser adicionada ao GitHub nem colocada dentro da pasta do projecto.
+
+1) No PowerShell, abre a pasta functions do projecto:
+   cd C:\Users\Mariano\Documents\GitHub\eiContabilidade\functions
+
+2) Cria o segredo no Firebase. Quando o comando pedir o valor, copia os 64 caracteres do ficheiro eiContabilidade-premium-key.txt:
+   firebase functions:secrets:set CONTEUDOS_PREMIUM_KEY
+
+3) Publica apenas a nova função de acesso Premium (não altera os pagamentos):
+   firebase deploy --only functions:obterConteudoPremium
+
+4) Para que as páginas actualizadas apareçam no website GitHub Pages, publica os ficheiros do projecto actualizado no repositório. Não publiques o ficheiro eiContabilidade-premium-key.txt.
+
+5) Depois de a função e as páginas estarem publicadas, testa:
+   - visitante sem sessão: recebe convite para iniciar sessão;
+   - conta gratuita: recebe bloqueio e ligação para os planos;
+   - Premium activa: carrega a resolução;
+   - subscrição expirada: recebe bloqueio.
+
+A chave fica no Firebase Secret Manager. Não a coloques em firebase-config.js, JavaScript do site, HTML, Git ou mensagens públicas.

@@ -105,3 +105,9 @@ Depois do deploy: registar o URL de `pagarWebhook` no painel da Pagar (passo Web
 
 Só depois de concluir KYC e aprovação na Pagar: trocar as chaves e o segredo do webhook, não copiar dados de TEST,
 fazer uma transacção real de baixo valor e verificar pedido, webhook, carteira e reconciliação.
+
+
+## Conteúdos Premium protegidos
+
+As resoluções Premium são guardadas cifradas em `src/conteudos-premium.enc.json`. A chave AES-256-GCM **não está no repositório**.
+Antes de publicar `obterConteudoPremium`, cria o segredo `CONTEUDOS_PREMIUM_KEY` no Firebase Secret Manager com a chave entregue separadamente. A função só desencripta os conteúdos depois de confirmar no Firestore uma subscrição activa e ainda válida.

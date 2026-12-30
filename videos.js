@@ -1,12 +1,9 @@
-// LINKS DAS VIDEOAULAS "Contabilidade do Zero"
-// Cola cada link entre as aspas. Sem link, a opção não aparece no site.
-
-// Playlists completas
 export const PLAYLISTS = {
     youtube:  "https://youtube.com/playlist?list=PLPbhWzQTYY44&si=ju9M8sUKaodovBrB",
     vimeo:    "https://vimeo.com/showcase/12553079?fl=so&fe=fs",
-    facebook: "https://www.facebook.com/103148435972197/playlists/1581651627349691"
+    facebook: "https://facebook.com/reel/1836694004265649/"
 };
+// https://www.facebook.com/103148435972197/playlists/1581651627349691
 
 // Episódios, um por linha. O título é opcional.
 export const EPISODIOS = [

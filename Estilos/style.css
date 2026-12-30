@@ -1,0 +1,7 @@
+
+/* Acesso aos conteúdos Premium */
+.premium-gate{margin:1.5rem 0;padding:1.4rem;border:1px solid #cbd5e1;border-left:4px solid #1D52F2;border-radius:12px;background:#f8fafc;color:#1e293b}
+.premium-gate h3{margin:0 0 .5rem;color:#163b9c}
+.premium-gate p{margin:.35rem 0 1rem;line-height:1.6}
+.premium-load-button{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1.15rem;border:0;border-radius:8px;background:#1D52F2;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.premium-load-button:disabled{opacity:.65;cursor:wait}

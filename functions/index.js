@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 // Pontos de entrada do backend (Firebase Cloud Functions v2).
 //
@@ -31,6 +31,7 @@ const REGIAO_AGENDAMENTOS = 'me-central1';   // Joanesburgo (a mesma regiÃ£o d
 const PAGAR_API_KEY = defineSecret('PAGAR_API_KEY');
 const PAGAR_SIGNING_SECRET = defineSecret('PAGAR_SIGNING_SECRET');
 const PAGAR_WEBHOOK_SECRET = defineSecret('PAGAR_WEBHOOK_SECRET');
+const CONTEUDOS_PREMIUM_KEY = defineSecret('CONTEUDOS_PREMIUM_KEY');
 const PAGAR_API_BASE_URL = defineString('PAGAR_API_BASE_URL', { default: 'https://api.pagar.co.mz/api/v1' });
 
 const SEGREDOS_API = [PAGAR_API_KEY, PAGAR_SIGNING_SECRET, PAGAR_WEBHOOK_SECRET];
@@ -124,3 +125,25 @@ exports.expirarSubscricoes = onSchedule(
     }
 );
 
+
+
+// Entrega conteúdo Premium apenas a uma conta com subscrição activa e não expirada.
+const { carregarConteudosPremium } = require('./src/conteudos-premium');
+exports.obterConteudoPremium = onCall({ region: REGIAO, secrets: [CONTEUDOS_PREMIUM_KEY] }, async (request) => {
+    const uid = exigirSessao(request);
+    const chave = String((request.data || {}).chave || '');
+    const snap = await getFirestore().collection('subscricoes').doc(uid).get();
+    const sub = snap.exists ? snap.data() : null;
+    const expiraEm = sub && sub.expiraEm;
+    const expiraMs = expiraEm && typeof expiraEm.toMillis === 'function' ? expiraEm.toMillis() : Number(expiraEm || 0);
+    if (!sub || sub.activa !== true || !Number.isFinite(expiraMs) || expiraMs <= Date.now()) {
+        throw new HttpsError('permission-denied', 'Este conteúdo é exclusivo do plano Premium. Consulta os planos disponíveis.');
+    }
+    let conteudos;
+    try { conteudos = carregarConteudosPremium(CONTEUDOS_PREMIUM_KEY.value()); }
+    catch (erro) { logger.error('Conteúdos Premium indisponíveis: chave não configurada ou dados inválidos.'); throw new HttpsError('internal', 'Conteúdo temporariamente indisponível.'); }
+    if (!Object.prototype.hasOwnProperty.call(conteudos, chave)) {
+        throw new HttpsError('not-found', 'Conteúdo não encontrado.');
+    }
+    return { html: conteudos[chave] };
+});
